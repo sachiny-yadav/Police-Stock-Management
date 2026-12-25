@@ -1,0 +1,3010 @@
+{
+  "groupId": "7f0392d7-ad89-4c7a-a26c-1e05bf86a22d",
+  "formId": "856509d2-ed80-421a-b7d4-6e48ed6ed3ed",
+  "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+  "name": "Leave Application",
+  "schema": {
+    "title": "Leave Application",
+    "type": "object",
+    "description": "form",
+    "properties": {
+      "report": {
+        "title": "VIEW PROFILE",
+        "type": "string",
+        "description": "report",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "visibility": "INVISIBLE"
+        },
+        "formReportConfiguration": {
+          "reportId": "6e6199d0-90b0-11f1-813e-b5b2c22a47c3",
+          "reportDisplayConfiguration": {
+            "displayType": "popup",
+            "mode": "view"
+          }
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "प्रोफाइल देखें"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 6,
+          "order": 0,
+          "fullWidth": false
+        }
+      },
+      "report2": {
+        "title": "VIEW THANA STRENGTH",
+        "type": "string",
+        "description": "report",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "visibility": "INVISIBLE"
+        },
+        "formReportConfiguration": {
+          "reportId": "023365d0-90b1-11f1-813e-b5b2c22a47c3",
+          "reportDisplayConfiguration": {
+            "displayType": "popup",
+            "mode": "view"
+          }
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "थाना बल देखें"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 6,
+          "order": 1,
+          "fullWidth": false
+        }
+      },
+      "l": {
+        "title": "Leave Application Id",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "qrConfig": {
+          "width": 200,
+          "height": 200,
+          "format": "BAR_CODE"
+        },
+        "autoGenerateConfig": {
+          "name": "Leave Application ID",
+          "generateBeforePredicate": null,
+          "components": [
+            {
+              "type": "dateformat",
+              "prefix": "",
+              "format": "yyyy-MM-dd"
+            },
+            {
+              "type": "sequence",
+              "prefix": "/",
+              "key": "A",
+              "reset": "monthly",
+              "length": 0
+            }
+          ]
+        },
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "autoGenerate": true,
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश आवेदन आईडी"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 2,
+          "fullWidth": false
+        }
+      },
+      "b": {
+        "title": "Basic Employee Details",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "कर्मचारी का विवरण"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 3,
+          "fullWidth": false
+        }
+      },
+      "phone": {
+        "title": "Phone Number",
+        "type": "string",
+        "description": "textfield",
+        "formulaKeys": [
+          "a"
+        ],
+        "filterOnConditionPojo": false,
+        "columnName": "Phone",
+        "columnKey": "phone",
+        "predicates": [
+          {
+            "condition": "function validate(a){if(a!= undefined && a!='GAIR AAMAD'){return true} else {return    false}} validate(this.a);",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "एक गैर आमद कर्मचारी किसी भी प्रकार की छुट्टी के लिए आवेदन नहीं कर सकता है।",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": true,
+          "readOnly": true,
+          "visibility": "VISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "phone",
+        "localisationMap": {
+          "Hindi": {
+            "title": "फोन नंबर"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 4,
+          "fullWidth": false
+        }
+      },
+      "n": {
+        "title": "Name",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "columnName": "Name",
+        "columnKey": "name",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "name",
+        "localisationMap": {
+          "Hindi": {
+            "title": "नाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 5,
+          "fullWidth": false
+        }
+      },
+      "dutyi": {
+        "title": "Duty ID",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "columnName": "Duty ID",
+        "columnKey": "dutyi",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "dutyi",
+        "localisationMap": {
+          "Hindi": {
+            "title": "ड्यूटी आईडी"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 5,
+          "fullWidth": false
+        }
+      },
+      "source": {
+        "title": "Source Type",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "स्रोत प्रकार"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 5,
+          "fullWidth": false
+        }
+      },
+      "g": {
+        "title": "Gender",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "columnName": "Gender",
+        "columnKey": "G",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "G",
+        "localisationMap": {
+          "Hindi": {
+            "title": "लिंग"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 6,
+          "fullWidth": false
+        }
+      },
+      "e": {
+        "title": "Email",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "email",
+        "localisationMap": {
+          "Hindi": {
+            "title": "ईमेल"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 7,
+          "fullWidth": false
+        }
+      },
+      "pn": {
+        "title": "PNO",
+        "type": "string",
+        "description": "textfield",
+        "dependentKeys": [
+          "P"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "P",
+        "localisationMap": {
+          "Hindi": {
+            "title": "पीएनओ"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 8,
+          "fullWidth": false
+        }
+      },
+      "P": {
+        "title": "PNO Copy",
+        "type": "string",
+        "description": "textfield",
+        "formulaKeys": [
+          "pn"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "COPY",
+            "actionConfig": {
+              "field": "pn"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "viewModeVisibility": "INVISIBLE",
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "पीएनओ की प्रति"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 9,
+          "fullWidth": false
+        }
+      },
+      "rank": {
+        "title": "Rank",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "RAN",
+        "localisationMap": {
+          "Hindi": {
+            "title": "पद"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 10,
+          "fullWidth": false
+        }
+      },
+      "d": {
+        "title": "Designation",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "desi",
+        "localisationMap": {
+          "Hindi": {
+            "title": "पद का नाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 11,
+          "fullWidth": false
+        }
+      },
+      "di": {
+        "title": "District",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "DI",
+        "localisationMap": {
+          "Hindi": {
+            "title": "जिला"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 12,
+          "fullWidth": false
+        }
+      },
+      "u": {
+        "title": "Unit",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "VISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "u",
+        "localisationMap": {
+          "Hindi": {
+            "title": "यूनिट"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 13,
+          "fullWidth": false
+        }
+      },
+      "s": {
+        "title": "Subunit",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "SubU",
+        "localisationMap": {
+          "Hindi": {
+            "title": "सब-यूनिट"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 14,
+          "fullWidth": false
+        }
+      },
+      "a": {
+        "title": "Aamad / Gair Aamad",
+        "type": "string",
+        "description": "textfield",
+        "dependentKeys": [
+          "phone"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "am",
+        "localisationMap": {
+          "Hindi": {
+            "title": "आमद / गैर आमद"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 15,
+          "fullWidth": false
+        }
+      },
+      "w1": {
+        "title": "Weapon Required",
+        "type": "string",
+        "description": "textfield",
+        "dependentKeys": [
+          "phone"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "w",
+        "localisationMap": {
+          "Hindi": {
+            "title": "हथियार आवश्यक"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 15,
+          "fullWidth": false
+        }
+      },
+      "r": {
+        "title": "Reporting Officer (Unit Incharge)",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "s",
+        "localisationMap": {
+          "Hindi": {
+            "title": "रिपोर्टिंग अधिकारी (यूनिट प्रभारी)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 16,
+          "fullWidth": false
+        }
+      },
+      "ap": {
+        "title": "Apply the Leave Here :",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "यहां अवकाश के लिए आवेदन करें:"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 17,
+          "fullWidth": false
+        }
+      },
+      "le": {
+        "title": "Leave Type",
+        "type": "string",
+        "description": "string_list",
+        "dependentKeys": [
+          "le",
+          "lea",
+          "w",
+          "dateof",
+          "h",
+          "rem",
+          "rema",
+          "date"
+        ],
+        "formulaKeys": [
+          "lea",
+          "le",
+          "casu",
+          "earn"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "condition": "(this.lea == undefined || (this.le!= undefined && this.le=='Casual Leave (CL)' && this.lea <= this.casu) || (this.le!= undefined && this.le=='Earned Leave (EL)' && this.lea <= this.earn))",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "Leave duration is greater than the remaining number of leaves./ अवकाश की अवधि शेष अवकाश की संख्या से अधिक है",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": true,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "छुट्टी का प्रकार",
+            "enum": [
+              "अर्जित अवकाश (EL)",
+              "आकस्मिक अवकाश (CL)",
+              "चिकित्सा अवकाश (ML)"
+            ]
+          }
+        },
+        "enumListLocalisationMap": {
+          "Earned Leave (EL)": {
+            "Hindi": "अर्जित अवकाश (EL)"
+          },
+          "Casual Leave ( CL)": {},
+          "Casual Leave (CL)": {
+            "Hindi": "आकस्मिक अवकाश (CL)"
+          },
+          "Medical Leave (ML)": {
+            "Hindi": "चिकित्सा अवकाश (ML)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 18,
+          "fullWidth": false
+        },
+        "enum": [
+          "Earned Leave (EL)",
+          "Casual Leave (CL)",
+          "Medical Leave (ML)"
+        ]
+      },
+      "cu": {
+        "title": "Current Date",
+        "type": "number",
+        "description": "timestamp",
+        "dependentKeys": [
+          "f",
+          "ravaangii"
+        ],
+        "systemTime": true,
+        "format": "dd-MM-yyyy h:mm:ss a",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "वर्तमान तारीख"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 19,
+          "fullWidth": false
+        }
+      },
+      "f": {
+        "title": "From",
+        "type": "number",
+        "description": "timestamp",
+        "hint": "किस तारीख से",
+        "dependentKeys": [
+          "ravaangii",
+          "date",
+          "dateof",
+          "h",
+          "cancelapplication"
+        ],
+        "formulaKeys": [
+          "drf",
+          "drf.start"
+        ],
+        "filterOnConditionPojo": false,
+        "minimum": 0,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.drf != undefined && this.drf.start != undefined) {this.drf.start} else {}",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "format": "dd MMM yyyy",
+        "timeUnit": "DAY",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "viewModeVisibility": "INVISIBLE",
+          "visibility": "INVISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "से",
+            "hint": "किस तारीख से"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 20,
+          "fullWidth": false
+        }
+      },
+      "drf": {
+        "title": "Leave Window",
+        "type": "object",
+        "description": "date_range",
+        "properties": {
+          "start": {
+            "type": "number",
+            "description": "timestamp",
+            "dependentKeys": [
+              "f",
+              "lea",
+              "date"
+            ]
+          },
+          "end": {
+            "type": "number",
+            "description": "timestamp",
+            "dependentKeys": [
+              "lea"
+            ]
+          }
+        },
+        "required": [
+          "start",
+          "end"
+        ],
+        "dependentKeys": [
+          "f",
+          "lea",
+          "date"
+        ],
+        "accessMatrix": {
+          "mandatory": true,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश अवधि"
+          }
+        },
+        "dateRangeConfig": {
+          "rangeKind": "date",
+          "viewType": "calendar",
+          "granularityUnit": "day",
+          "step": 1,
+          "windowRules": [
+            {
+              "mode": "relative",
+              "direction": "future",
+              "value": 2,
+              "unit": "month"
+            }
+          ],
+          "overlayConfigs": [
+            {
+              "sourceConfig": {
+                "sourceType": "report",
+                "reportId": "823d8351-c2d4-433b-8750-3951582b6344"
+              },
+              "displayConfig": {
+                "conditionalFormats": [
+                  {
+                    "condition": "this.thana_strength < 80",
+                    "fieldDisplayConfiguration": {
+                      "fontColor": "#B71C1C",
+                      "backgroundColor": "#FFEBEE"
+                    }
+                  },
+                  {
+                    "condition": "this.thana_strength >= 80",
+                    "fieldDisplayConfiguration": {
+                      "fontColor": "#F57C00",
+                      "backgroundColor": "#FFF3E0"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 21,
+          "fullWidth": false
+        }
+      },
+      "rea": {
+        "title": "Reason for Leave",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "छुट्टी का कारण"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 23,
+          "fullWidth": false
+        }
+      },
+      "doyou": {
+        "title": "Do you want to change Ravaangii Time?",
+        "type": "string",
+        "description": "string_list",
+        "dependentKeys": [
+          "ravaangii",
+          "ravaangiia"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "क्या आप रवांगी समय बदलना चाहते हैं?",
+            "enum": [
+              "हां",
+              "नहीं"
+            ]
+          }
+        },
+        "enumListLocalisationMap": {
+          "No": {
+            "Hindi": "नहीं"
+          },
+          "Yes": {
+            "Hindi": "हां"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 22,
+          "fullWidth": false
+        },
+        "enum": [
+          "Yes",
+          "No"
+        ]
+      },
+      "ravaangii": {
+        "title": "Date of Ravaangii",
+        "type": "number",
+        "description": "timestamp",
+        "dependentKeys": [
+          "f",
+          "ravaangii"
+        ],
+        "formulaKeys": [
+          "doyou",
+          "f",
+          "ravaangiia",
+          "ravaangii",
+          "cu"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.doyou == 'Yes' && this.f != undefined && this.ravaangiia != undefined) {\n    var correctDate = new Date();\n    var fromDate = new Date(this.f);\n    var newRavaangiiDate = new Date(this.ravaangiia);\n    correctDate.setHours(newRavaangiiDate.getHours(), newRavaangiiDate.getMinutes(), 0, 0);\n    correctDate.setFullYear(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate() - 1);\n    this.ravaangii = correctDate.getTime();\n} else if (this.f != undefined) {\n    var a = new Date(this.f);\n    var b = a.setHours(12, 0, 0, 0);\n    var c = new Date(b);\n    var d = c.getDate() - 1;\n    c.setDate(d)\n    this.ravaangii = c.getTime();\n}",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "var flag = true;if(this.cu!=undefined && this.cu!=null && this.ravaangii!=undefined && this.ravaangii!=null){flag=new Date(this.cu) < new Date(this.ravaangii)};flag",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "The Ravangi date is earlier than the current date. Kindly update the Ravangi date by adjusting the leave 'Leave Window' date accordingly. रवांगी तिथि वर्तमान तिथि से कम है। कृपया अवकाश की 'Leave Window' तिथि में परिवर्तन करके रवांगी तिथि को सही करें।"
+            },
+            "skipPredicateExecutionOnServer": true
+          }
+        ],
+        "format": "dd-MM-yyyy h:mm:ss a",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "रवांगी की तारीख"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 25,
+          "fullWidth": false
+        }
+      },
+      "ravaangiia": {
+        "title": "New Time of Ravaangii",
+        "type": "number",
+        "description": "timestamp",
+        "dependentKeys": [
+          "ravaangii"
+        ],
+        "formulaKeys": [
+          "doyou"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "condition": "(this.doyou !== undefined && this.doyou !== null && (this.doyou.indexOf(\"Yes\") !== -1))",
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": true,
+                "readOnly": false,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "timeOnly": true,
+        "format": "hh:mm a",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "रवांगी का परिवर्तित समय"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 24,
+          "fullWidth": false
+        }
+      },
+      "lea": {
+        "title": "Leave Duration in days",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "le",
+          "lea",
+          "re",
+          "vz.systz",
+          "vz"
+        ],
+        "formulaKeys": [
+          "drf",
+          "drf.start",
+          "drf.end",
+          "lea",
+          "le"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.drf != undefined && this.drf.start != undefined && this.drf.end != undefined){((this.drf.end-this.drf.start)/(24*60*60*1000))+1}else{}",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "(this.lea== undefined) || (this.le!= undefined && this.le=='Casual Leave (CL)' && this.lea <= 14) || (this.lea!= undefined && this.le=='Earned Leave (EL)' && this.lea <= 60)",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "You can not apply more than 14 casual leaves at once. OR You can not apply more than 70 earned leaves at once.",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "दिनों में छुट्टियों की अवधि"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 26,
+          "fullWidth": false
+        }
+      },
+      "do": {
+        "title": "Do you want to change Leave duration?",
+        "type": "string",
+        "description": "string_list",
+        "dependentKeys": [
+          "re",
+          "vz",
+          "ofcn",
+          "ofcd"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "क्या आप अवकाश अवधि बदलना चाहते हैं?",
+            "enum": [
+              "हां",
+              "नहीं"
+            ]
+          }
+        },
+        "enumListLocalisationMap": {
+          "No": {
+            "Hindi": "नहीं"
+          },
+          "Yes": {
+            "Hindi": "हां"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 27,
+          "fullWidth": false
+        },
+        "enum": [
+          "Yes",
+          "No"
+        ]
+      },
+      "re": {
+        "title": "Recommended/Approved Leave Duration in days",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "re",
+          "date",
+          "dateof",
+          "rem",
+          "rema",
+          "vz"
+        ],
+        "formulaKeys": [
+          "do",
+          "re",
+          "lea"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.do== undefined || this.do == 'No'){this.re = this.lea} else if(this.do == 'Yes' && this.lea == this.re){this.re = this.lea} else if(this.do == 'Yes' && this.lea!= this.re){this.re}",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "((this.re== undefined) ||((this.re > 0)&&(this.re <= this.lea)))",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "You cannot recommend/approve more leaves than an employee actually applied",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "(this.do !== undefined && this.do !== null && (this.do.indexOf(\"Yes\") !== -1))",
+            "predicateObj": {
+              "id": "e5e1b616-eead-9753-ead2-b4db4595db38",
+              "type": "group",
+              "children1": {
+                "ab8abaab-4567-489a-bcde-f19121bba65a": {
+                  "type": "rule",
+                  "properties": {
+                    "field": "this.do",
+                    "operator": "multiselect_any_in",
+                    "value": [
+                      [
+                        "Yes"
+                      ]
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueType": [
+                      "multiselect"
+                    ]
+                  }
+                }
+              }
+            },
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": true,
+                "readOnly": false,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "अनुशंसित/स्वीकृत अवकाश अवधि (दिनों में)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 29,
+          "fullWidth": false
+        }
+      },
+      "w": {
+        "title": "Do you accept Gazetted Holidays?",
+        "type": "string",
+        "description": "string_list",
+        "hint": "क्या आप राजपत्रित अवकाश स्वीकार करते हैं",
+        "layout": "radio",
+        "dependentKeys": [
+          "date",
+          "dateof",
+          "actualreturn",
+          "h"
+        ],
+        "formulaKeys": [
+          "le"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "condition": "(this.le == 'Casual Leave (CL)')",
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": false,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "क्या आप राजपत्रित अवकाश स्वीकार करते हैं?",
+            "hint": "क्या आप राजपत्रित अवकाश स्वीकार करते हैं",
+            "enum": [
+              "हां",
+              "नहीं"
+            ]
+          }
+        },
+        "enumListLocalisationMap": {
+          "Yes": {
+            "Hindi": "हां"
+          },
+          "No": {
+            "Hindi": "नहीं"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 31,
+          "fullWidth": false
+        },
+        "enum": [
+          "Yes",
+          "No"
+        ]
+      },
+      "dateof": {
+        "title": "Date of Return(Including Sundays and Gazetted Holidays)",
+        "type": "number",
+        "description": "timestamp",
+        "hint": "वापसी की तारीख (रविवार और राजपत्रित अवकाश सहित)",
+        "dependentKeys": [
+          "dateof",
+          "actualreturn"
+        ],
+        "formulaKeys": [
+          "f",
+          "re",
+          "valueOf",
+          "dateof",
+          "w",
+          "le"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.f!=undefined && this.re!= undefined){Date.prototype.addDays = function(days) {var dat = new Date(this.valueOf());     dat.setDate(dat.getDate() + days);     return dat; };  function getDates(startDate, stopDate) {     var leaves = new Array();     var currentDate = startDate;     while (currentDate <= stopDate) {leaves.push(currentDate); currentDate = currentDate.addDays(1);     }     return leaves; };  function leaveUpdated(n) {     var a = new Date(n);     var b = a.getDate() + 1;     var c = a.setDate(b);     var d = new Date(c);     leaves.push(d);     return d; };  var leaves = getDates(new Date(this.f), (new Date(this.f)).addDays(this.re-1)); for (var j = 0; j < leaves.length; j++) {     leaves[j].setHours(0, 0, 0,0) }; var Days = ['Sun', 'Mon', 'Tues', 'Wed', 'Thurs', 'Fri', 'Sat']; var Holidays = [ '1 Oct 2025', '2 Oct 2025','20 Oct 2025', '22 Oct 2025','23 Oct 2025','28 Oct 2025', '5 Nov 2025', '24 Nov 2025','25 Dec 2025'];   var holidayCheck = [];  for (var j = 0; j < Holidays.length; j++) {             var holiday = new Date(Holidays[j]).getTime();             holidayCheck.push(holiday);             };       for (var i = 0; i < leaves.length; i++) {   var x = new Date(leaves[i]).getDay();     var Day = Days[x];     if (Day == 'Sun') { leaveUpdated(leaves[leaves.length - 1]);         continue;} else if (holidayCheck.indexOf(new Date(leaves[i]).getTime())!=-1) { leaveUpdated(leaves[leaves.length - 1]);     } else { continue; } };  var z = new Date(leaveUpdated(leaves[leaves.length - 1])); var y = z.getDay(); var dayCheck = Days[y]; if (dayCheck == 'Sun') {  var sunCheck = new Date(leaveUpdated(leaves[leaves.length - 1])).setHours(12,0,0,0); if (holidayCheck.indexOf(leaves[leaves.length - 1].getTime())!=-1){ while (holidayCheck.indexOf(leaves[leaves.length - 1].getTime())!=-1){ this.dateof = new Date(leaveUpdated(leaves[leaves.length - 1])).setHours(12,0,0,0);}} else{this.dateof = sunCheck;}} else if (holidayCheck.indexOf(z.getTime())!=-1){ new Date(leaveUpdated(leaves[leaves.length - 1])).setHours(12,0,0,0);} else {this.dateof = z.setHours(12,0,0,0);}} else {undefined}",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "(this.w == 'Yes' && this.le == 'Casual Leave (CL)')",
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": true,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "format": "dd MMM yyyy hh:mm a",
+        "timeUnit": "MINUTE",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "वापसी की तारीख (रविवार और राजपत्रित अवकाश सहित)",
+            "hint": "वापसी की तारीख (रविवार और राजपत्रित अवकाश सहित)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 32,
+          "fullWidth": false
+        }
+      },
+      "date": {
+        "title": "Date of Return",
+        "type": "number",
+        "description": "timestamp",
+        "hint": "लौटने की तारीख",
+        "dependentKeys": [
+          "actualreturn"
+        ],
+        "formulaKeys": [
+          "drf",
+          "drf.start",
+          "re",
+          "w",
+          "le"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.drf!=undefined && this.drf.start!=undefined){var a = new Date(this.drf.start); var b = a.setHours(12,0,0,0); var c = new Date(b); var d = c.getDate() + this.re ; c.setDate(d)}",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "(this.w == 'Yes' && this.le == 'Casual Leave (CL)')",
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": true,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "format": "dd MMM yyyy hh:mm a",
+        "timeUnit": "MINUTE",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "VISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "वापसी की तारीख",
+            "hint": "लौटने की तारीख"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 30,
+          "fullWidth": false
+        }
+      },
+      "actualreturn": {
+        "title": "Final return Date",
+        "type": "number",
+        "description": "timestamp",
+        "dependentKeys": [
+          "actualreturn"
+        ],
+        "formulaKeys": [
+          "w",
+          "actualreturn",
+          "dateof",
+          "date"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.w!= undefined && this.w == 'Yes'){this.actualreturn = this.dateof} else {this.actualreturn = this.date}",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "format": "dd MMM yyyy hh:mm a",
+        "timeUnit": "MINUTE",
+        "accessMatrix": {
+          "visibility": "INVISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "अंतिम वापसी की तारीख"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 33,
+          "fullWidth": false
+        }
+      },
+      "h": {
+        "title": "Holidays",
+        "type": "string",
+        "description": "textfield",
+        "hint": "छुट्टियां",
+        "dependentKeys": [
+          "h"
+        ],
+        "formulaKeys": [
+          "da",
+          "f",
+          "valueOf",
+          "h",
+          "w",
+          "le"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.da!=undefined && this.f!=undefined){ var push_leaves =[];    var final_names =[];     Date.prototype.addDays = function(days) { var dat = new Date(this.valueOf()); dat.setDate(dat.getDate() + days);  return dat;     };      function getDates(startDate, stopDate) { var leaves = new Array(); var currentDate = startDate;         while (currentDate <= stopDate) { leaves.push(currentDate);  currentDate = currentDate.addDays(1); } return leaves;     };      var leaves = getDates(new Date(this.f), (new Date(this.da)));for (var j = 0; j < leaves.length; j++) {         leaves[j].setHours(0, 0, 0, 0);          push_leaves.push(leaves[j].getTime()); };var Days = ['Sun', 'Mon', 'Tues', 'Wed', 'Thurs', 'Fri', 'Sat'];     var Holidays = ['1 Oct 2025 (Dussehra (Mahanaumi))','2 Oct 2025 (Mahatma Gandhi Jayanti/Dussehra (Vijaya Dashmi))','20 Oct 2025 (Deepawali)', '22 Oct 2025 (Govardhan Puja)', '23 Oct 2025 (Bhai Dooj)', '28 Oct 2025 (Chatth Puja)','5 Nov 2025 (Guru Nanak Jayanti)','24 Nov 2025 (Guru Teg Bahadur Saheed Diwas)', '25 Dec 2025 (Christmas Day)'];   var holidayCheck = [];     for (var j = 0; j < Holidays.length; j++) {         var holiday = new Date(Holidays[j]).getTime();         holidayCheck.push(holiday);     };    for (var i = 0; i < holidayCheck.length; i++) {         if(push_leaves.indexOf(holidayCheck[i])!=-1){final_names.push(holidaysName[i])}};this.h = final_names.toString();} else {undefined} ",
+              "optionFilterForMultipleKeys": false
+            }
+          },
+          {
+            "condition": "((this.w == 'Yes')&& (this.h!=undefined) && (this.le == 'Casual Leave (CL)'))",
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": true,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "छुट्टियां",
+            "hint": "छुट्टियां"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 35,
+          "fullWidth": false
+        }
+      },
+      "cancelapplication": {
+        "title": "Cancellation Date",
+        "type": "number",
+        "description": "timestamp",
+        "dependentKeys": [
+          "cancelapplication"
+        ],
+        "formulaKeys": [
+          "f",
+          "cancelapplication"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "var x = new Date(this.f); var y = x.setHours(0,0,0);this.cancelapplication = x.getTime();",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "format": "dd MMM yyyy hh:mm a",
+        "timeUnit": "MINUTE",
+        "accessMatrix": {
+          "visibility": "GONE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "रद्दीकरण की तारीख"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 36,
+          "fullWidth": false
+        }
+      },
+      "cancel": {
+        "title": "Reason for leave cancellation",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "visibility": "GONE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश रद्द करने का कारण"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 34,
+          "fullWidth": false
+        }
+      },
+      "rel": {
+        "title": "Relevant Documents",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "प्रासंगिक दस्तावेज"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 37,
+          "fullWidth": false
+        }
+      },
+      "attach": {
+        "title": "Attach Images of Documents (प्रासंगिक दस्तावेज)",
+        "type": "array",
+        "description": "multimedia",
+        "items": {
+          "type": "object",
+          "filterOnConditionPojo": false,
+          "autoPopulateDependentKeys": false,
+          "populateMasterDataInServer": false
+        },
+        "properties": {
+          "size": {
+            "type": "number",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "contentType": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "url": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "name": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "caption": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "thumbnail": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          }
+        },
+        "hint": "Eg. DOB proof for children, Medical Certificate, Medical Reports etc..",
+        "filterOnConditionPojo": false,
+        "maxSize": 10000000,
+        "minSize": 1000,
+        "maxRows": 3,
+        "minRows": 1,
+        "multimediaType": "image",
+        "disableFilepicker": false,
+        "accessMatrix": {
+          "mandatory": true,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "दस्तावेजों की तस्वीरें संलग्न करें (प्रासंगिक दस्तावेज)",
+            "hint": "उदाहरण: बच्चों का जन्मतिथि प्रमाण, चिकित्सा प्रमाण पत्र, चिकित्सा रिपोर्ट आदि।"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 6,
+          "order": 38,
+          "fullWidth": false
+        }
+      },
+      "attac": {
+        "title": "Attach Documents (If Any)",
+        "type": "array",
+        "description": "multimedia",
+        "items": {
+          "type": "object",
+          "filterOnConditionPojo": false,
+          "autoPopulateDependentKeys": false,
+          "populateMasterDataInServer": false
+        },
+        "properties": {
+          "size": {
+            "type": "number",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "contentType": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "url": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "name": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "caption": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          },
+          "thumbnail": {
+            "type": "string",
+            "filterOnConditionPojo": false,
+            "autoPopulateDependentKeys": false,
+            "populateMasterDataInServer": false
+          }
+        },
+        "hint": "Eg. DOB proof for children, Medical Certificate, Medical Reports etc..",
+        "filterOnConditionPojo": false,
+        "maxSize": 10000000,
+        "minSize": 1000,
+        "maxRows": 10,
+        "minRows": 1,
+        "multimediaType": "document",
+        "disableFilepicker": false,
+        "autoPopulateDependentKeys": false,
+        "populateMasterDataInServer": false,
+        "localisationMap": {
+          "Hindi": {
+            "title": "दस्तावेज संलग्न करें (यदि कोई हो)",
+            "hint": "उदाहरण: बच्चों का जन्मतिथि प्रमाण, चिकित्सा प्रमाण पत्र, चिकित्सा रिपोर्ट आदि।"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 6,
+          "order": 39,
+          "fullWidth": false
+        }
+      },
+      "y": {
+        "title": "YOUR CURRENT LEAVE STATUS :",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "आपकी वर्तमान अवकाश स्थिति:"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 40,
+          "fullWidth": false
+        }
+      },
+      "ca": {
+        "title": "Casual Leaves Status",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "आकस्मिक अवकाश की स्थिति"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 41,
+          "fullWidth": false
+        }
+      },
+      "al": {
+        "title": "Allotted Casual Leaves",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "casu",
+          "ta"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "T",
+        "localisationMap": {
+          "Hindi": {
+            "title": "आवंटित आकस्मिक अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 42,
+          "fullWidth": false
+        }
+      },
+      "cas": {
+        "title": "Casual Leaves Taken Till Date",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "casu",
+          "rema"
+        ],
+        "filterOnConditionPojo": false,
+        "columnName": "CL TAKEN",
+        "columnKey": "CL",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "CL",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अब तक लिए गए आकस्मिक अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 43,
+          "fullWidth": false
+        }
+      },
+      "casu": {
+        "title": "Casual Leaves Remaining",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "le"
+        ],
+        "formulaKeys": [
+          "al",
+          "cas"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "Number(this.al) - Number(this.cas)",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "शेष आकस्मिक अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 44,
+          "fullWidth": false
+        }
+      },
+      "casua": {
+        "title": "Casual Leaves in Processing",
+        "type": "number",
+        "description": "number",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "L",
+        "localisationMap": {
+          "Hindi": {
+            "title": "प्रक्रियाधीन आकस्मिक अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 45,
+          "fullWidth": false
+        }
+      },
+      "ea": {
+        "title": "Earned Leaves Status",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "अर्जित अवकाश की स्थिति"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 46,
+          "fullWidth": false
+        }
+      },
+      "all": {
+        "title": "Allotted Earned Leaves",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "earn",
+          "t"
+        ],
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "TO",
+        "localisationMap": {
+          "Hindi": {
+            "title": "आवंटित अर्जित अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 47,
+          "fullWidth": false
+        }
+      },
+      "ear": {
+        "title": "Earned Leaves Taken Till Date",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "earn",
+          "rem"
+        ],
+        "filterOnConditionPojo": false,
+        "columnName": "EL TAKEN",
+        "columnKey": "E",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "E",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अब तक लिए गए अर्जित अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 48,
+          "fullWidth": false
+        }
+      },
+      "earn": {
+        "title": "Earned Leaves Remaining",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "le"
+        ],
+        "formulaKeys": [
+          "all",
+          "ear"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "Number(this.all) - Number(this.ear)",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "शेष अर्जित अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 49,
+          "fullWidth": false
+        }
+      },
+      "earne": {
+        "title": "Earned Leaves in Processing",
+        "type": "number",
+        "description": "number",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "el",
+        "localisationMap": {
+          "Hindi": {
+            "title": "प्रक्रियाधीन अर्जित अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 50,
+          "fullWidth": false
+        }
+      },
+      "na": {
+        "title": "Name of Approver",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "name",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अनुमोदक का नाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 51,
+          "fullWidth": false
+        }
+      },
+      "moba": {
+        "title": "Mobile Number of Approver",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "phone",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अनुमोदक का मोबाइल नंबर"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 52,
+          "fullWidth": false
+        }
+      },
+      "de": {
+        "title": "Designation of Approver",
+        "type": "string",
+        "description": "textfield",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "desi",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अनुमोदक का पदनाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 53,
+          "fullWidth": false
+        }
+      },
+      "up": {
+        "title": "UPDATED LEAVE STATUS",
+        "type": "string",
+        "description": "label",
+        "filterOnConditionPojo": false,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "अद्यतन अवकाश स्थिति"
+          }
+        },
+        "viewModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fillModeConfiguration": {
+          "titleConfiguration": {
+            "backgroundConfiguration": {
+              "color": "#d4e3fe"
+            },
+            "textConfiguration": {
+              "fontConfiguration": {
+                "fontSize": "medium",
+                "fontColor": "#0042aa"
+              }
+            },
+            "spacing": {
+              "left": 8,
+              "top": 0,
+              "bottom": 1,
+              "right": 8
+            }
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 54,
+          "fullWidth": false
+        }
+      },
+      "rem": {
+        "title": "Total Earned Leaves Taken",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "t"
+        ],
+        "formulaKeys": [
+          "le",
+          "ear",
+          "re"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.le!=undefined && this.ear!=undefined && this.re!=undefined && this.le=='Earned Leave (EL)') {Number(this.ear)+this.re} else {this.ear}",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "कुल लिए गए अर्जित अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 55,
+          "fullWidth": false
+        }
+      },
+      "t": {
+        "title": "1. Remaining Earned Leaves",
+        "type": "number",
+        "description": "number",
+        "formulaKeys": [
+          "all",
+          "rem"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "Number(this.all) - Number(this.rem)",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "1. शेष अर्जित अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 57,
+          "fullWidth": false
+        }
+      },
+      "ta": {
+        "title": "1. Remaining Casual Leaves",
+        "type": "number",
+        "description": "number",
+        "formulaKeys": [
+          "al",
+          "rema"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "Number(this.al) - Number(this.rema)",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "1. शेष आकस्मिक अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 58,
+          "fullWidth": false
+        }
+      },
+      "rema": {
+        "title": "Total Casual Leaves Taken",
+        "type": "number",
+        "description": "number",
+        "dependentKeys": [
+          "ta"
+        ],
+        "formulaKeys": [
+          "le",
+          "cas",
+          "re"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if(this.le!=undefined && this.cas!=undefined && this.re!=undefined && this.le=='Casual Leave (CL)') {Number(this.cas) + this.re} else {this.cas}",
+              "optionFilterForMultipleKeys": false
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "कुल लिए गए आकस्मिक अवकाश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 56,
+          "fullWidth": false
+        }
+      },
+      "abstat": {
+        "title": "Availability Status",
+        "type": "string",
+        "description": "string_list",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "GONE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "उपलब्धता स्थिति",
+            "enum": [
+              "उपलब्ध",
+              "अनुपलब्ध"
+            ]
+          }
+        },
+        "enumListLocalisationMap": {
+          "Available": {
+            "Hindi": "उपलब्ध"
+          },
+          "Unavailable": {
+            "Hindi": "अनुपलब्ध"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 59,
+          "fullWidth": false
+        },
+        "enum": [
+          "Available",
+          "Unavailable"
+        ]
+      },
+      "lestat": {
+        "title": "Leave Status",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "GONE",
+          "answer": "On Leave"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश की स्थिति"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 60,
+          "fullWidth": false
+        }
+      },
+      "vz": {
+        "title": "Leave Duration Change",
+        "type": "array",
+        "description": "section",
+        "items": {
+          "type": "object",
+          "properties": {
+            "systz": {
+              "title": "Leave Duration applied by Applicant",
+              "type": "number",
+              "description": "number",
+              "formulaKeys": [
+                "lea"
+              ],
+              "filterOnConditionPojo": false,
+              "accessMatrix": {
+                "readOnly": true,
+                "visibility": "VISIBLE"
+              },
+              "localisationMap": {
+                "Hindi": {
+                  "title": "आवेदक द्वारा लागू अवकाश अवधि"
+                }
+              },
+              "fieldPlacementConfig": {
+                "colSpan": 4,
+                "fullWidth": false
+              }
+            },
+            "diasz": {
+              "title": "Change Recommended/Approved Leave Duration in days",
+              "type": "number",
+              "description": "number",
+              "filterOnConditionPojo": false,
+              "accessMatrix": {
+                "readOnly": true,
+                "visibility": "VISIBLE"
+              },
+              "localisationMap": {
+                "Hindi": {
+                  "title": "अनुशंसित/स्वीकृत अवकाश अवधि में परिवर्तन (दिनों में)"
+                }
+              },
+              "fieldPlacementConfig": {
+                "colSpan": 4,
+                "fullWidth": false
+              }
+            },
+            "bz": {
+              "title": "Name of the Officer",
+              "type": "string",
+              "description": "textfield",
+              "filterOnConditionPojo": false,
+              "accessMatrix": {
+                "readOnly": true,
+                "visibility": "INVISIBLE"
+              },
+              "localisationMap": {
+                "Hindi": {
+                  "title": "अधिकारी का नाम"
+                }
+              },
+              "fieldPlacementConfig": {
+                "colSpan": 4,
+                "fullWidth": false
+              }
+            },
+            "blz": {
+              "title": "Officer Designation",
+              "type": "string",
+              "description": "textfield",
+              "filterOnConditionPojo": false,
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": true,
+                "visibility": "INVISIBLE"
+              },
+              "localisationMap": {
+                "Hindi": {
+                  "title": "अधिकारी का पदनाम"
+                }
+              },
+              "fieldPlacementConfig": {
+                "colSpan": 4,
+                "fullWidth": false
+              }
+            }
+          },
+          "required": [],
+          "filterOnConditionPojo": false,
+          "order": [
+            "systz",
+            "diasz",
+            "bz",
+            "blz"
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          }
+        },
+        "layout": "table",
+        "searchableKeys": [],
+        "dependentKeys": [
+          "vz"
+        ],
+        "formulaKeys": [
+          "do",
+          "lea",
+          "re",
+          "vz",
+          "ofcn",
+          "ofcd"
+        ],
+        "filterOnConditionPojo": false,
+        "maxRows": 10,
+        "minRows": 1,
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश अवधि में परिवर्तन"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 12,
+          "order": 28,
+          "fullWidth": false
+        }
+      },
+      "ofcn": {
+        "title": "Name of Officer Modifying Leave Days",
+        "type": "string",
+        "description": "textfield",
+        "dependentKeys": [
+          "vz"
+        ],
+        "formulaKeys": [
+          "do"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "condition": "(this.do !== undefined && this.do !== null && (this.do.indexOf(\"Yes\") !== -1))",
+            "predicateObj": {
+              "id": "e5e1b616-eead-9753-ead2-b4db4595db38",
+              "type": "group",
+              "children1": {
+                "ab8abaab-4567-489a-bcde-f19121bba65a": {
+                  "type": "rule",
+                  "properties": {
+                    "field": "this.do",
+                    "operator": "multiselect_any_in",
+                    "value": [
+                      [
+                        "Yes"
+                      ]
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueType": [
+                      "multiselect"
+                    ]
+                  }
+                }
+              }
+            },
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": true,
+                "visibility": "INVISIBLE"
+              }
+            }
+          }
+        ],
+        "accessMatrix": {
+          "readOnly": true,
+          "visibility": "GONE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "name",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश के दिनों में संशोधन करने वाले अधिकारी का नाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 61,
+          "fullWidth": false
+        }
+      },
+      "ofcd": {
+        "title": "Designation of Officer Modifying Leave Days",
+        "type": "string",
+        "description": "textfield",
+        "dependentKeys": [
+          "vz"
+        ],
+        "formulaKeys": [
+          "do"
+        ],
+        "filterOnConditionPojo": false,
+        "predicates": [
+          {
+            "condition": "(this.do !== undefined && this.do !== null && (this.do.indexOf(\"Yes\") !== -1))",
+            "predicateObj": {
+              "id": "e5e1b616-eead-9753-ead2-b4db4595db38",
+              "type": "group",
+              "children1": {
+                "ab8abaab-4567-489a-bcde-f19121bba65a": {
+                  "type": "rule",
+                  "properties": {
+                    "field": "this.do",
+                    "operator": "multiselect_any_in",
+                    "value": [
+                      [
+                        "Yes"
+                      ]
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueType": [
+                      "multiselect"
+                    ]
+                  }
+                }
+              }
+            },
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": true,
+                "visibility": "INVISIBLE"
+              }
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "GONE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "desi",
+        "localisationMap": {
+          "Hindi": {
+            "title": "अवकाश के दिनों में संशोधन करने वाले अधिकारी का पदनाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 4,
+          "order": 62,
+          "fullWidth": false
+        }
+      },
+      "gad": {
+        "title": "Gadna",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "viewModeVisibility": "VISIBLE",
+          "visibility": "VISIBLE"
+        },
+        "userProfileDriven": true,
+        "userProfileKey": "gadna",
+        "localisationMap": {
+          "Hindi": {
+            "title": "ड्यूटी का प्रकार"
+          }
+        }
+      },
+      "replace": {
+        "title": "Replacement Required",
+        "type": "string",
+        "description": "string_list",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "GONE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "प्रतिस्थापन आवश्यक है"
+          }
+        },
+        "enumListLocalisationMap": {
+          "No": {},
+          "Yes": {}
+        },
+        "enum": [
+          "Yes",
+          "No"
+        ]
+      }
+    },
+    "required": [
+      "drf"
+    ],
+    "searchableKeys": [
+      "phone"
+    ],
+    "masterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "filterOnConditionPojo": false,
+    "masterName": "EMPLOYEES",
+    "masterType": "USER",
+    "order": [
+      "report",
+      "report2",
+      "gad",
+      "l",
+      "b",
+      "phone",
+      "n",
+      "g",
+      "e",
+      "pn",
+      "P",
+      "rank",
+      "d",
+      "di",
+      "dutyi",
+      "u",
+      "s",
+      "a",
+      "w1",
+      "r",
+      "ap",
+      "le",
+      "cu",
+      "f",
+      "drf",
+      "doyou",
+      "rea",
+      "ravaangiia",
+      "ravaangii",
+      "lea",
+      "do",
+      "vz",
+      "re",
+      "date",
+      "w",
+      "dateof",
+      "actualreturn",
+      "cancel",
+      "h",
+      "cancelapplication",
+      "rel",
+      "attach",
+      "attac",
+      "y",
+      "ca",
+      "al",
+      "cas",
+      "casu",
+      "casua",
+      "ea",
+      "all",
+      "ear",
+      "earn",
+      "earne",
+      "na",
+      "moba",
+      "de",
+      "up",
+      "rem",
+      "rema",
+      "t",
+      "ta",
+      "abstat",
+      "lestat",
+      "ofcn",
+      "ofcd",
+      "source",
+      "replace"
+    ],
+    "previewFields": [
+      "l",
+      "n",
+      "le",
+      "re",
+      "pn"
+    ],
+    "autoPopulateDependentKeys": false,
+    "populateMasterDataInServer": false,
+    "enableViewModeWebLayout": true,
+    "enableWebLayout": true
+  },
+  "adminOnly": false,
+  "isPublic": false,
+  "task": false,
+  "master": true,
+  "linkableOnly": false,
+  "disableDelete": false,
+  "updatable": false,
+  "chatDisabled": false,
+  "statuses": [
+    "Application Pending With Gadna Prabhari",
+    "Application Pending",
+    "Application Recommended",
+    "Application Approved",
+    "Approved & Assigned to Gadna Prabhari",
+    "Replacement Details Submitted by Gadna Prabhari",
+    "Replacement Details Submitted",
+    "Not Recommended",
+    "Request for cancel the leave Application",
+    "Application Rejected By Gadna Prabhari",
+    "Application Rejected",
+    "Leave Cancelled By Employee",
+    "Application Assigned to Immediate Senior"
+  ],
+  "createdOn": 1785837785522,
+  "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+  "createdByName": "Admin",
+  "createdByPhone": "+919910992650",
+  "updatedOn": 1796627386172,
+  "workflowId": "ccebd48b-7040-4538-ace1-b4ed55fc944f",
+  "templateId": "478ec270-93e8-11f1-a6db-e51ec6471b0f",
+  "assignable": false,
+  "hidden": false,
+  "formIsParent": false,
+  "formIsChild": false,
+  "alarmIds": [],
+  "formSetting": {
+    "useAsPrefilledData": false,
+    "showUnansweredFields": false,
+    "hideDeleteWarningMessage": false,
+    "autoPopulateDependentKeys": true,
+    "useDependentKeysForPredicates": true,
+    "bypassDisableDelete": false,
+    "profileDrivenFieldPresent": false,
+    "ignoreCreatePrimaryKeyConstraint": false,
+    "ignoreUpdatePrimaryKeyConstraint": false,
+    "disableNotificationForAnswerSubmission": false,
+    "sectionArrayPresent": true,
+    "addSMSInComment": false,
+    "sendMasterUpdateNotification": false,
+    "maxSelectedConditionalAssignees": 20,
+    "renderLayoutConfigOnWeb": true,
+    "convertJsonToFilterStringCondition": false,
+    "storeLocalisedValues": false,
+    "mobileFormRenderingMode": "EAGER",
+    "submissionLockInMinutes": 2
+  },
+  "localisationMap": {
+    "Hindi": {
+      "name": "छुट्‍टी का आवेदन",
+      "statuses": [
+        "स्मार्ट सेल के पास आवेदन लंबित है",
+        "आवेदन लंबित है",
+        "आवेदन की अनुशंसा की गई है",
+        "आवेदन स्वीकृत है",
+        "स्वीकृत और स्मार्ट सेल को सौंपा गया",
+        "स्मार्ट सेल द्वारा प्रतिस्थापन विवरण जमा किया गया",
+        "प्रतिस्थापन विवरण जमा किया गया",
+        "अनुशंसित नहीं है",
+        "अवकाश आवेदन रद्द करने का अनुरोध",
+        "स्मार्ट सेल द्वारा आवेदन अस्वीकृत किया गया है",
+        "आवेदन अस्वीकृत है",
+        "कर्मचारी द्वारा अवकाश रद्द किया गया है",
+        "आवेदन तत्काल वरिष्ठ अधिकारी को सौंपा गया है"
+      ]
+    }
+  },
+  "localisationMapForStatuses": {
+    "Application Pending With Gadna Prabhari": {
+      "Hindi": "स्मार्ट सेल के पास आवेदन लंबित है"
+    },
+    "Application Pending": {
+      "Hindi": "आवेदन लंबित है"
+    },
+    "Application Recommended": {
+      "Hindi": "आवेदन की अनुशंसा की गई है"
+    },
+    "Application Approved": {
+      "Hindi": "आवेदन स्वीकृत है"
+    },
+    "Not Recommended": {
+      "Hindi": "अनुशंसित नहीं है"
+    },
+    "Request for cancel the leave Application": {
+      "Hindi": "अवकाश आवेदन रद्द करने का अनुरोध"
+    },
+    "Application Rejected By Gadna Prabhari": {
+      "Hindi": "स्मार्ट सेल द्वारा आवेदन अस्वीकृत किया गया है"
+    },
+    "Application Rejected": {
+      "Hindi": "आवेदन अस्वीकृत है"
+    },
+    "Leave Cancelled By Employee": {
+      "Hindi": "कर्मचारी द्वारा अवकाश रद्द किया गया है"
+    },
+    "Application Assigned to Immediate Senior": {
+      "Hindi": "आवेदन तत्काल वरिष्ठ अधिकारी को सौंपा गया है"
+    },
+    "Approved & Assigned to Gadna Prabhari": {
+      "Hindi": "स्वीकृत और स्मार्ट सेल को सौंपा गया"
+    },
+    "Replacement Details Submitted by Gadna Prabhari": {
+      "Hindi": "स्मार्ट सेल द्वारा प्रतिस्थापन विवरण जमा किया गया"
+    },
+    "Replacement Details Submitted": {
+      "Hindi": "प्रतिस्थापन विवरण जमा किया गया"
+    }
+  },
+  "versionId": "2ef94220-f20d-11f1-afa4-1183c4e6979c",
+  "versionNumber": "79"
+}
