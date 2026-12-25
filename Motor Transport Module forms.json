@@ -1,0 +1,5660 @@
+[
+  {
+    "groupId": "074159e8-db73-46e6-8b9e-5c342124d9f3",
+    "formId": "238a67ba-f112-43b8-95a5-adb153d24379",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "3. Servicing Form",
+    "schema": {
+      "title": "3. Servicing Form",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "s": {
+          "title": "Service Number",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "prefix": "LP-SRV",
+                "format": "######",
+                "key": "1787812399952",
+                "reset": "never",
+                "length": 6
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 0,
+            "fullWidth": false
+          }
+        },
+        "v": {
+          "title": "Vehicle Number",
+          "type": "string",
+          "description": "string_list",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "vehi",
+                    "comparator": {
+                      "name": "IN"
+                    },
+                    "customValue": true,
+                    "value": [
+                      "Available",
+                      "Allocated"
+                    ],
+                    "searchQueryConfiguration": {
+                      "fieldType": "string",
+                      "generateAllStringMapperKeys": true,
+                      "wildCardQuery": false,
+                      "matchQuery": false,
+                      "from": 0.0,
+                      "to": 0.0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function only_Mate ( b ) {var bu =['Available','Allocated'] ; return ( b == 'Available','Allocated' ) ; } only_Mate ( this.vehi ) ;",
+          "filterOnConditionPojo": true,
+          "columnName": "Registration Number",
+          "columnKey": "r",
+          "masterType": "FORM",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 1,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "se": {
+          "title": "Service Type",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस का प्रकार",
+              "enum": [
+                "नियमित सर्विस",
+                "बड़ी सर्विस",
+                "तेल बदलना",
+                "टायर बदलना",
+                "अन्य"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Routine Servicing": {
+              "Hindi": "नियमित सर्विस"
+            },
+            "Major Servicing": {
+              "Hindi": "बड़ी सर्विस"
+            },
+            "Oil Change": {
+              "Hindi": "तेल बदलना"
+            },
+            "Tyre Replacement": {
+              "Hindi": "टायर बदलना"
+            },
+            "Other": {
+              "Hindi": "अन्य"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 2,
+            "fullWidth": false
+          },
+          "enum": [
+            "Routine Servicing",
+            "Major Servicing",
+            "Oil Change",
+            "Tyre Replacement",
+            "Other"
+          ]
+        },
+        "f": {
+          "title": "For Other, Please Mention Service Type",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.se !== undefined && this.se !== null && (this.se.indexOf(\"Other\") !== -1))",
+              "predicateObj": {
+                "id": "7fb11405-8c3e-15e3-4740-3b541d4c3eaa",
+                "type": "group",
+                "children1": {
+                  "ba89a8ab-4567-489a-bcde-f1a0422eabed": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.se",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Other"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अन्य होने पर सर्विस का प्रकार लिखें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 3,
+            "fullWidth": false
+          }
+        },
+        "ser": {
+          "title": "Service Date",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 4,
+            "fullWidth": false
+          }
+        },
+        "c": {
+          "title": "Current KM",
+          "type": "number",
+          "description": "number",
+          "predicates": [
+            {
+              "condition": "(this.c == null || this.c === '' || this.p == null || this.p === '' || Number(this.c) > Number(this.p))",
+              "action": "VALIDATE",
+              "actionConfig": {
+                "errorMessage": "Current KM cannot be less than Previous Service KM"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्तमान किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 5,
+            "fullWidth": false
+          }
+        },
+        "p": {
+          "title": "Previous Service KM",
+          "type": "number",
+          "description": "number",
+          "columnName": "Last Service KM",
+          "columnKey": "l",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पिछली सर्विस पर किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 6,
+            "fullWidth": false
+          }
+        },
+        "pr": {
+          "title": "Previous Service Date",
+          "type": "number",
+          "description": "timestamp",
+          "columnName": "Last Service Date",
+          "columnKey": "la",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पिछली सर्विस की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 7,
+            "fullWidth": false
+          }
+        },
+        "w": {
+          "title": "Work Performed",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "किया गया काम"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 9,
+            "fullWidth": false
+          }
+        },
+        "pa": {
+          "title": "Parts Replaced",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "बदले गए पुर्ज़े"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 10,
+            "fullWidth": false
+          }
+        },
+        "serv": {
+          "title": "Service Provider/Workshop",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस देने वाला / वर्कशॉप"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 8,
+            "fullWidth": false
+          }
+        },
+        "servi": {
+          "title": "Actual Service Cost",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस का वास्तविक खर्च"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 11,
+            "fullWidth": false
+          }
+        },
+        "r": {
+          "title": "Remarks",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कोई अन्य जानकारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 13,
+            "fullWidth": false
+          }
+        },
+        "punish": {
+          "title": "Service History",
+          "type": "array",
+          "description": "section",
+          "items": {
+            "type": "object",
+            "properties": {
+              "se1": {
+                "title": "Service Type",
+                "type": "string",
+                "description": "textfield",
+                "columnKey": "se",
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": true,
+                  "appendOnly": true,
+                  "visibility": "VISIBLE"
+                },
+                "localisationMap": {
+                  "Hindi": {
+                    "title": "सर्विस का प्रकार"
+                  }
+                },
+                "viewModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#0690D0"
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#e8e8e8"
+                    }
+                  }
+                },
+                "fillModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#0690D0"
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#e8e8e8"
+                    }
+                  }
+                },
+                "fieldPlacementConfig": {
+                  "colSpan": 6,
+                  "fullWidth": false
+                }
+              },
+              "ser1": {
+                "title": "Service Date",
+                "type": "string",
+                "description": "textfield",
+                "columnKey": "ser",
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": true,
+                  "appendOnly": true,
+                  "visibility": "VISIBLE"
+                },
+                "localisationMap": {
+                  "Hindi": {
+                    "title": "सर्विस की तारीख"
+                  }
+                },
+                "viewModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#0690D0"
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#e8e8e8"
+                    }
+                  }
+                },
+                "fillModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#0690D0"
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#e8e8e8"
+                    }
+                  }
+                },
+                "fieldPlacementConfig": {
+                  "colSpan": 6,
+                  "fullWidth": false
+                }
+              },
+              "c1": {
+                "title": "Kilometer",
+                "type": "string",
+                "description": "textfield",
+                "columnKey": "c",
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": true,
+                  "appendOnly": true,
+                  "visibility": "VISIBLE"
+                },
+                "localisationMap": {
+                  "Hindi": {
+                    "title": "किलोमीटर"
+                  }
+                },
+                "viewModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#961C17"
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                },
+                "fillModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#961C17"
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                },
+                "fieldPlacementConfig": {
+                  "colSpan": 6,
+                  "fullWidth": false
+                }
+              },
+              "w1": {
+                "title": "Work Performed",
+                "type": "string",
+                "description": "textfield",
+                "columnKey": "w",
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": true,
+                  "appendOnly": true,
+                  "visibility": "VISIBLE"
+                },
+                "localisationMap": {
+                  "Hindi": {
+                    "title": "किया गया काम"
+                  }
+                },
+                "viewModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#961C17"
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                },
+                "fillModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#961C17"
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                },
+                "fieldPlacementConfig": {
+                  "colSpan": 6,
+                  "fullWidth": false
+                }
+              },
+              "servi1": {
+                "title": "Service Cost",
+                "type": "string",
+                "description": "textfield",
+                "columnKey": "servi",
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": true,
+                  "appendOnly": true,
+                  "visibility": "VISIBLE"
+                },
+                "localisationMap": {
+                  "Hindi": {
+                    "title": "सर्विस का खर्च"
+                  }
+                },
+                "viewModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#961C17"
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                },
+                "fillModeConfiguration": {
+                  "fieldContainerConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 0.0,
+                      "borderColor": "#961C17"
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "titleConfiguration": {
+                    "textConfiguration": {
+                      "fontConfiguration": {
+                        "fontColor": "#001742"
+                      }
+                    },
+                    "spacing": {
+                      "left": 0,
+                      "top": 0,
+                      "bottom": 0,
+                      "right": 0
+                    }
+                  },
+                  "valueConfiguration": {
+                    "backgroundConfiguration": {
+                      "borderThickness": 1.0,
+                      "borderColor": "#0690D0",
+                      "color": "#FFFFFF"
+                    }
+                  }
+                },
+                "fieldPlacementConfig": {
+                  "colSpan": 6,
+                  "fullWidth": false
+                }
+              }
+            },
+            "required": [],
+            "order": [
+              "se1",
+              "ser1",
+              "c1",
+              "w1",
+              "servi1"
+            ]
+          },
+          "newRowLabel": "Add Another Comment",
+          "layout": "accordian",
+          "webLayout": "table",
+          "searchableKeys": [],
+          "dependentKeys": [],
+          "formulaKeys": [
+            "o",
+            "ac",
+            "ach"
+          ],
+          "maxRows": 100,
+          "minRows": 1,
+          "predicates": [
+            {
+              "condition": "this.v != undefined",
+              "action": "AGGREGATE_REPORT_ROWS",
+              "actionConfig": {
+                "formReportConfiguration": {
+                  "reportId": "d1f40290-a5d6-11f1-8ee8-ff3d3911a993",
+                  "reportDisplayConfiguration": {
+                    "title": "Service History",
+                    "displayType": "popup",
+                    "mode": "select"
+                  }
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस का इतिहास"
+            }
+          },
+          "titleDisplayConfiguration": {
+            "buttonConfiguration": {
+              "localisationMap": {}
+            }
+          },
+          "viewModeConfiguration": {
+            "fieldContainerConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 0.0,
+                "borderColor": "#0690D0",
+                "borderRadius": {
+                  "radius": 0
+                },
+                "color": "#DDEEFF"
+              },
+              "textConfiguration": {
+                "fontConfiguration": {
+                  "fontSize": "regular",
+                  "fontWeight": "white",
+                  "fontColor": "#001742",
+                  "fontStyle": "regular"
+                }
+              },
+              "spacing": {
+                "left": 0,
+                "top": 10,
+                "bottom": 10,
+                "right": 10
+              }
+            },
+            "titleConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 0.0,
+                "borderColor": "",
+                "color": "#DDEEFF"
+              },
+              "textConfiguration": {
+                "fontConfiguration": {
+                  "fontSize": "medium",
+                  "fontWeight": "black",
+                  "fontColor": "#001742",
+                  "fontStyle": "regular"
+                }
+              },
+              "spacing": {
+                "left": 10,
+                "top": 0,
+                "bottom": 0,
+                "right": 12
+              }
+            },
+            "valueConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 1.0,
+                "borderColor": "",
+                "color": "#ffffff"
+              }
+            },
+            "addAnotherButtonConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 1.0,
+                "borderColor": "#0690D0"
+              },
+              "textConfiguration": {
+                "fontConfiguration": {
+                  "fontColor": "#0690D0"
+                }
+              }
+            }
+          },
+          "fillModeConfiguration": {
+            "fieldContainerConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 0.0,
+                "borderColor": "#0690D0",
+                "borderRadius": {
+                  "radius": 0
+                },
+                "color": "#DDEEFF"
+              },
+              "textConfiguration": {
+                "fontConfiguration": {
+                  "fontSize": "regular",
+                  "fontWeight": "white",
+                  "fontColor": "#001742",
+                  "fontStyle": "regular"
+                }
+              },
+              "spacing": {
+                "left": 0,
+                "top": 10,
+                "bottom": 10,
+                "right": 10
+              }
+            },
+            "titleConfiguration": {
+              "backgroundConfiguration": {
+                "color": "#DDEEFF"
+              },
+              "textConfiguration": {
+                "fontConfiguration": {
+                  "fontSize": "medium",
+                  "fontWeight": "black",
+                  "fontColor": "#001742",
+                  "fontStyle": "regular"
+                }
+              },
+              "spacing": {
+                "left": 10,
+                "top": 0,
+                "bottom": 0,
+                "right": 12
+              }
+            },
+            "valueConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 1.0,
+                "borderColor": "",
+                "color": "#ffffff"
+              }
+            },
+            "addAnotherButtonConfiguration": {
+              "backgroundConfiguration": {
+                "borderThickness": 1.0,
+                "borderColor": "#0690D0"
+              },
+              "textConfiguration": {
+                "fontConfiguration": {
+                  "fontColor": "#0690D0"
+                }
+              }
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 12,
+            "order": 15,
+            "fullWidth": false
+          },
+          "sectionArrayConfiguration": {
+            "allColumnsDefaultWidth": 200.0,
+            "columnConfiguration": {
+              "operation": {
+                "width": 0.4
+              }
+            }
+          }
+        },
+        "servic": {
+          "title": "Service Status",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE",
+            "answer": "Under Maintenance"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस की स्थिति",
+              "enum": [
+                "रखरखाव में",
+                "उपलब्ध"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Under Maintenance": {
+              "Hindi": "रखरखाव में"
+            },
+            "Available": {
+              "Hindi": "उपलब्ध"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 12,
+            "fullWidth": false
+          },
+          "enum": [
+            "Under Maintenance",
+            "Available"
+          ]
+        },
+        "ve": {
+          "title": "Vehicle Status at completion",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE",
+            "answer": "Available"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस पूरी होने पर वाहन की स्थिति"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 15,
+            "fullWidth": false
+          }
+        },
+        "month": {
+          "title": "Month",
+          "type": "string",
+          "description": "string_list",
+          "filterOnConditionPojo": false,
+          "sortOptions": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "function get_month ( ) {var mon = ['January','February','March','April','May','June','July','August','September','October','November','December'];return mon[new Date (this._$createdOn) .getMonth ( ) ];} get_month ( ) ;",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "महीना",
+              "enum": [
+                "जनवरी",
+                "फ़रवरी",
+                "मार्च",
+                "अप्रैल",
+                "मई",
+                "जून",
+                "जुलाई",
+                "अगस्त",
+                "सितंबर",
+                "अक्टूबर",
+                "नवंबर",
+                "दिसंबर"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "January": {
+              "Hindi": "जनवरी"
+            },
+            "February": {
+              "Hindi": "फ़रवरी"
+            },
+            "March": {
+              "Hindi": "मार्च"
+            },
+            "April": {
+              "Hindi": "अप्रैल"
+            },
+            "May": {
+              "Hindi": "मई"
+            },
+            "June": {
+              "Hindi": "जून"
+            },
+            "July": {
+              "Hindi": "जुलाई"
+            },
+            "August": {
+              "Hindi": "अगस्त"
+            },
+            "September": {
+              "Hindi": "सितंबर"
+            },
+            "October": {
+              "Hindi": "अक्टूबर"
+            },
+            "November": {
+              "Hindi": "नवंबर"
+            },
+            "December": {
+              "Hindi": "दिसंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 17,
+            "fullWidth": false
+          },
+          "enum": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ]
+        },
+        "year": {
+          "title": "Year",
+          "type": "string",
+          "description": "string_list",
+          "filterOnConditionPojo": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "function get_year ( ) {return new Date (this._$createdOn) .getFullYear ( ) ;} String ( get_year ( ) ) ;",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्ष",
+              "enum": [
+                "2023",
+                "2024",
+                "2025",
+                "2026",
+                "2027",
+                "2028",
+                "2029",
+                "2030"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "2023": {
+              "Hindi": "2023"
+            },
+            "2024": {
+              "Hindi": "2024"
+            },
+            "2025": {
+              "Hindi": "2025"
+            },
+            "2026": {
+              "Hindi": "2026"
+            },
+            "2027": {
+              "Hindi": "2027"
+            },
+            "2028": {
+              "Hindi": "2028"
+            },
+            "2029": {
+              "Hindi": "2029"
+            },
+            "2030": {
+              "Hindi": "2030"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 18,
+            "fullWidth": false
+          },
+          "enum": [
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028",
+            "2029",
+            "2030"
+          ]
+        },
+        "Mon_Year": {
+          "title": "MonthYear",
+          "type": "string",
+          "description": "textfield",
+          "filterOnConditionPojo": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.month && this.year){this.month + '-' + this.year}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "autoPopulateDependentKeys": false,
+          "localisationMap": {
+            "Hindi": {
+              "title": "महीना और वर्ष"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 19,
+            "fullWidth": false
+          }
+        },
+        "e": {
+          "title": "Estimated Service Cost",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस का अनुमानित खर्च"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 9,
+            "fullWidth": false
+          }
+        },
+        "i": {
+          "title": "Images",
+          "type": "array",
+          "description": "multimedia",
+          "items": {
+            "type": "object"
+          },
+          "maxRows": 10,
+          "minRows": 1,
+          "multimediaType": "image",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "फोटो"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 19,
+            "fullWidth": false
+          }
+        },
+        "veh": {
+          "title": "Vehicle Type",
+          "type": "string",
+          "description": "textfield",
+          "columnName": "Vehicle Type",
+          "columnKey": "ve",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन का प्रकार"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 2,
+            "fullWidth": false
+          }
+        }
+      },
+      "required": [
+        "v",
+        "se",
+        "ser",
+        "c",
+        "serv",
+        "e"
+      ],
+      "searchableKeys": [
+        "r"
+      ],
+      "masterId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+      "masterName": "0. Vehicle Master",
+      "masterType": "FORM",
+      "order": [
+        "s",
+        "v",
+        "veh",
+        "se",
+        "f",
+        "ser",
+        "c",
+        "p",
+        "pr",
+        "serv",
+        "e",
+        "w",
+        "pa",
+        "servi",
+        "servic",
+        "r",
+        "ve",
+        "punish",
+        "month",
+        "i",
+        "year",
+        "Mon_Year"
+      ],
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true,
+      "renderSectionIndividually": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": true,
+    "linkableOnly": false,
+    "disableDelete": true,
+    "updatable": false,
+    "chatDisabled": false,
+    "statuses": [
+      "Vehicle Under Maintenance",
+      "Service Completed"
+    ],
+    "createdOn": 1787812405111,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1796627387548,
+    "workflowId": "78fb2b8c-939d-414a-8039-2b88c09167e6",
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "formBubbleSetting": {
+        "statusPreviewConfiguration": {
+          "Vehicle Under Maintenance": {
+            "fontColor": "#54a9ff",
+            "backgroundColor": "#edf6ff"
+          },
+          "Service Completed": {
+            "fontColor": "#48a44c",
+            "backgroundColor": "#ecf5ed"
+          }
+        }
+      },
+      "sectionArrayPresent": true,
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": true,
+      "convertJsonToFilterStringCondition": true,
+      "storeLocalisedValues": true,
+      "mobileFormRenderingMode": "EAGER",
+      "sectionFieldCollapsible": true,
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "3. सेवा एवं रखरखाव प्रपत्र",
+        "statuses": [
+          "वाहन रखरखाव के अधीन",
+          "सेवा पूर्ण"
+        ]
+      }
+    },
+    "localisationMapForStatuses": {
+      "Vehicle Under Maintenance": {
+        "Hindi": "वाहन रखरखाव के अधीन"
+      },
+      "Service Completed": {
+        "Hindi": "सेवा पूर्ण"
+      }
+    },
+    "versionId": "2fcb3820-f20d-11f1-afa4-1183c4e6979c",
+    "versionNumber": "52"
+  },
+  {
+    "groupId": "074159e8-db73-46e6-8b9e-5c342124d9f3",
+    "formId": "4071eeae-7785-4fd3-ad0e-75ce01b26fc2",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "4. Maintenance & Breakdown Request Form",
+    "schema": {
+      "title": "4. Maintenance & Breakdown Request Form",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "r": {
+          "title": "Repair Request Number",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "prefix": "LP-RP-",
+                "format": "######",
+                "key": "1787817022609",
+                "reset": "never",
+                "length": 6
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "मरम्मत अनुरोध नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 0,
+            "fullWidth": false
+          }
+        },
+        "v": {
+          "title": "Vehicle Number",
+          "type": "string",
+          "description": "string_list",
+          "masterId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "vehi",
+                    "comparator": {
+                      "name": "IN"
+                    },
+                    "customValue": true,
+                    "value": [
+                      "Available",
+                      "Allocated"
+                    ],
+                    "searchQueryConfiguration": {
+                      "fieldType": "string",
+                      "generateAllStringMapperKeys": true,
+                      "wildCardQuery": false,
+                      "matchQuery": false,
+                      "from": 0.0,
+                      "to": 0.0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function only_Mate ( b ) {var bu =['Available','Allocated'] ; return ( b == 'Available','Allocated' ) ; } only_Mate ( this.vehi ) ;",
+          "filterOnConditionPojo": true,
+          "masterName": "0. Vehicle Master",
+          "columnName": "Registration Number",
+          "columnKey": "r",
+          "masterType": "FORM",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 1,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "re": {
+          "title": "Request Date",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अनुरोध की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 2,
+            "fullWidth": false
+          }
+        },
+        "rep": {
+          "title": "Reported By",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "userProfileDriven": true,
+          "userProfileKey": "name",
+          "companyMasterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+          "localisationMap": {
+            "Hindi": {
+              "title": "किसने सूचना दी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 3,
+            "fullWidth": false
+          }
+        },
+        "e": {
+          "title": "Employee Rank",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "userProfileDriven": true,
+          "userProfileKey": "RAN",
+          "companyMasterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+          "localisationMap": {
+            "Hindi": {
+              "title": "कर्मचारी का पद"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 4,
+            "fullWidth": false
+          }
+        },
+        "c": {
+          "title": "Current KM",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्तमान किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 5,
+            "fullWidth": false
+          }
+        },
+        "p": {
+          "title": "Problem Category",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "समस्या की श्रेणी",
+              "enum": [
+                "इंजन",
+                "बिजली संबंधी",
+                "ब्रेक",
+                "टायर",
+                "बैटरी",
+                "एसी",
+                "बॉडी / टूट-फूट",
+                "सस्पेंशन",
+                "स्टीयरिंग",
+                "ट्रांसमिशन (गियर सिस्टम)",
+                "अन्य"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Tyre": {
+              "Hindi": "टायर"
+            },
+            "AC": {
+              "Hindi": "एसी"
+            },
+            "Steering": {
+              "Hindi": "स्टीयरिंग"
+            },
+            "Battery": {
+              "Hindi": "बैटरी"
+            },
+            "Transmission": {
+              "Hindi": "ट्रांसमिशन (गियर सिस्टम)"
+            },
+            "Suspension": {
+              "Hindi": "सस्पेंशन"
+            },
+            "Electrical": {
+              "Hindi": "बिजली संबंधी"
+            },
+            "Brake": {
+              "Hindi": "ब्रेक"
+            },
+            "Body/Damage": {
+              "Hindi": "बॉडी / टूट-फूट"
+            },
+            "Engine": {
+              "Hindi": "इंजन"
+            },
+            "Other": {
+              "Hindi": "अन्य"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 6,
+            "fullWidth": false
+          },
+          "enum": [
+            "Engine",
+            "Electrical",
+            "Brake",
+            "Tyre",
+            "Battery",
+            "AC",
+            "Body/Damage",
+            "Suspension",
+            "Steering",
+            "Transmission",
+            "Other"
+          ]
+        },
+        "f": {
+          "title": "For Other, Please Mention Problem Category",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.p !== undefined && this.p !== null && (this.p.indexOf(\"Other\") !== -1))",
+              "predicateObj": {
+                "id": "a65e0577-5ed7-606a-d2ed-b8eee66d1530",
+                "type": "group",
+                "children1": {
+                  "ab9aba9a-0123-4456-b89a-b1a04237483d": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.p",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Other"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अन्य होने पर समस्या की श्रेणी लिखें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 7,
+            "fullWidth": false
+          }
+        },
+        "pr": {
+          "title": "Problem Description",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "समस्या का विवरण"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 8,
+            "fullWidth": false
+          }
+        },
+        "pri": {
+          "title": "Priority",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "प्राथमिकता",
+              "enum": [
+                "अत्यंत ज़रूरी",
+                "ज़्यादा",
+                "कम",
+                "मध्यम"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "High": {
+              "Hindi": "ज़्यादा"
+            },
+            "Critical": {
+              "Hindi": "अत्यंत ज़रूरी"
+            },
+            "Low": {
+              "Hindi": "कम"
+            },
+            "Medium": {
+              "Hindi": "मध्यम"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 9,
+            "fullWidth": false
+          },
+          "enum": [
+            "Critical",
+            "High",
+            "Low",
+            "Medium"
+          ]
+        },
+        "es": {
+          "title": "Estimated Repair Cost",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मरम्मत का अनुमानित खर्च"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 10,
+            "fullWidth": false
+          }
+        },
+        "fi": {
+          "title": "Final Repair Cost",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मरम्मत का अंतिम खर्च"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 11,
+            "fullWidth": false
+          }
+        },
+        "s": {
+          "title": "Supporting Images",
+          "type": "array",
+          "description": "multimedia",
+          "items": {
+            "type": "object"
+          },
+          "maxRows": 10,
+          "minRows": 1,
+          "multimediaType": "image",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सहायक फोटो"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 12,
+            "order": 13,
+            "fullWidth": true
+          }
+        },
+        "rem": {
+          "title": "Remarks",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कोई अन्य जानकारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 12,
+            "fullWidth": false
+          }
+        },
+        "repa": {
+          "title": "Repair Request",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE",
+            "answer": "Under Repair"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मरम्मत अनुरोध",
+              "enum": [
+                "मरम्मत में"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Under Repair": {
+              "Hindi": "मरम्मत में"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 11,
+            "fullWidth": false
+          },
+          "enum": [
+            "Under Repair"
+          ]
+        },
+        "ve": {
+          "title": "Vehicle status at completetion",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE",
+            "answer": "Available"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मरम्मत पूरी होने पर वाहन की स्थिति"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 13,
+            "fullWidth": false
+          }
+        },
+        "month": {
+          "title": "Month",
+          "type": "string",
+          "description": "string_list",
+          "filterOnConditionPojo": false,
+          "sortOptions": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "function get_month ( ) {var mon = ['January','February','March','April','May','June','July','August','September','October','November','December'];return mon[new Date (this._$createdOn) .getMonth ( ) ];} get_month ( ) ;",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "महीना",
+              "enum": [
+                "जनवरी",
+                "फ़रवरी",
+                "मार्च",
+                "अप्रैल",
+                "मई",
+                "जून",
+                "जुलाई",
+                "अगस्त",
+                "सितंबर",
+                "अक्टूबर",
+                "नवंबर",
+                "दिसंबर"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "January": {
+              "Hindi": "जनवरी"
+            },
+            "February": {
+              "Hindi": "फ़रवरी"
+            },
+            "March": {
+              "Hindi": "मार्च"
+            },
+            "April": {
+              "Hindi": "अप्रैल"
+            },
+            "May": {
+              "Hindi": "मई"
+            },
+            "June": {
+              "Hindi": "जून"
+            },
+            "July": {
+              "Hindi": "जुलाई"
+            },
+            "August": {
+              "Hindi": "अगस्त"
+            },
+            "September": {
+              "Hindi": "सितंबर"
+            },
+            "October": {
+              "Hindi": "अक्टूबर"
+            },
+            "November": {
+              "Hindi": "नवंबर"
+            },
+            "December": {
+              "Hindi": "दिसंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 16,
+            "fullWidth": false
+          },
+          "enum": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ]
+        },
+        "year": {
+          "title": "Year",
+          "type": "string",
+          "description": "string_list",
+          "filterOnConditionPojo": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "function get_year ( ) {return new Date (this._$createdOn) .getFullYear ( ) ;} String ( get_year ( ) ) ;",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्ष",
+              "enum": [
+                "2023",
+                "2024",
+                "2025",
+                "2026",
+                "2027",
+                "2028",
+                "2029",
+                "2030"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "2023": {
+              "Hindi": "2023"
+            },
+            "2024": {
+              "Hindi": "2024"
+            },
+            "2025": {
+              "Hindi": "2025"
+            },
+            "2026": {
+              "Hindi": "2026"
+            },
+            "2027": {
+              "Hindi": "2027"
+            },
+            "2028": {
+              "Hindi": "2028"
+            },
+            "2029": {
+              "Hindi": "2029"
+            },
+            "2030": {
+              "Hindi": "2030"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 17,
+            "fullWidth": false
+          },
+          "enum": [
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028",
+            "2029",
+            "2030"
+          ]
+        },
+        "Mon_Year": {
+          "title": "MonthYear",
+          "type": "string",
+          "description": "textfield",
+          "filterOnConditionPojo": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.month && this.year){this.month + '-' + this.year}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "autoPopulateDependentKeys": false,
+          "localisationMap": {
+            "Hindi": {
+              "title": "महीना और वर्ष"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 18,
+            "fullWidth": false
+          }
+        }
+      },
+      "required": [
+        "v",
+        "re",
+        "rep",
+        "e",
+        "c",
+        "p",
+        "pr",
+        "pri",
+        "es"
+      ],
+      "searchableKeys": [],
+      "order": [
+        "r",
+        "v",
+        "re",
+        "rep",
+        "e",
+        "c",
+        "p",
+        "f",
+        "pr",
+        "pri",
+        "es",
+        "repa",
+        "fi",
+        "ve",
+        "rem",
+        "s",
+        "month",
+        "year",
+        "Mon_Year"
+      ],
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": false,
+    "linkableOnly": false,
+    "disableDelete": true,
+    "updatable": false,
+    "chatDisabled": false,
+    "statuses": [
+      "Repair Request Raised",
+      "Repair Request Approved",
+      "Under Repair",
+      "Repair Request Completed",
+      "Repair Request Closed"
+    ],
+    "createdOn": 1787817497310,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1796627388009,
+    "workflowId": "86cf8794-faef-47e0-80a4-e54aeeb183d5",
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "formBubbleSetting": {
+        "statusPreviewConfiguration": {
+          "Repair Request Raised": {
+            "fontColor": "#15a9bb",
+            "backgroundColor": "#e7f6f8"
+          },
+          "Repair Request Approved": {
+            "fontColor": "#9c27b0",
+            "backgroundColor": "#f5e9f7"
+          },
+          "Under Repair": {
+            "fontColor": "#b76c2d",
+            "backgroundColor": "#f7f0ea"
+          },
+          "Repair Request Completed": {
+            "fontColor": "#008080",
+            "backgroundColor": "#e5f2f2"
+          },
+          "Repair Request Closed": {
+            "fontColor": "#ea4c89",
+            "backgroundColor": "#fcedf3"
+          }
+        }
+      },
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": true,
+      "storeLocalisedValues": true,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "4. रखरखाव एवं खराबी संबंधी अनुरोध प्रपत्रर",
+        "statuses": [
+          "मरम्मत अनुरोध उठाया गया",
+          "मरम्मत अनुरोध स्वीकृत",
+          "मरम्मत के अधीन",
+          "मरम्मत अनुरोध पूर्ण",
+          "मरम्मत अनुरोध बंद"
+        ]
+      }
+    },
+    "localisationMapForStatuses": {
+      "Repair Request Raised": {
+        "Hindi": "मरम्मत अनुरोध उठाया गया"
+      },
+      "Repair Request Approved": {
+        "Hindi": "मरम्मत अनुरोध स्वीकृत"
+      },
+      "Under Repair": {
+        "Hindi": "मरम्मत के अधीन"
+      },
+      "Repair Request Completed": {
+        "Hindi": "मरम्मत अनुरोध पूर्ण"
+      },
+      "Repair Request Closed": {
+        "Hindi": "मरम्मत अनुरोध बंद"
+      }
+    },
+    "versionId": "3010cca0-f20d-11f1-afa4-1183c4e6979c",
+    "versionNumber": "22"
+  },
+  {
+    "groupId": "074159e8-db73-46e6-8b9e-5c342124d9f3",
+    "formId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "0. Vehicle Master",
+    "schema": {
+      "title": "0. Vehicle Master",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "v": {
+          "title": "Vehicle ID",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "format": "######",
+                "key": "1787809537050",
+                "reset": "never",
+                "length": 6
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन पहचान नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 0,
+            "fullWidth": false
+          }
+        },
+        "r": {
+          "title": "Registration Number",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पंजीकरण नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 1,
+            "fullWidth": false
+          }
+        },
+        "ve": {
+          "title": "Vehicle Type",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन का प्रकार",
+              "enum": [
+                "मोटरसाइकिल",
+                "स्कूटर",
+                "मोपेड",
+                "ऑटो रिक्शा",
+                "सेडान",
+                "हैचबैक",
+                "एसयूवी",
+                "जीप",
+                "जिप्सी",
+                "बोलेरो",
+                "पिकअप",
+                "वैन",
+                "मिनी बस",
+                "मिनी ट्रक",
+                "मध्यम ट्रक",
+                "बस",
+                "भारी ट्रक",
+                "पानी का टैंकर",
+                "एम्बुलेंस",
+                "दमकल वाहन",
+                "बंदी वाहन",
+                "दंगा नियंत्रण वाहन",
+                "वॉटर कैनन",
+                "फॉरेंसिक वैन",
+                "बख्तरबंद वाहन",
+                "क्रेन",
+                "साइकिल"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Motorcycle": {
+              "Hindi": "मोटरसाइकिल"
+            },
+            "Scooter": {
+              "Hindi": "स्कूटर"
+            },
+            "Moped": {
+              "Hindi": "मोपेड"
+            },
+            "Auto Rickshaw": {
+              "Hindi": "ऑटो रिक्शा"
+            },
+            "Sedan": {
+              "Hindi": "सेडान"
+            },
+            "Hatchback": {
+              "Hindi": "हैचबैक"
+            },
+            "SUV": {
+              "Hindi": "एसयूवी"
+            },
+            "Jeep": {
+              "Hindi": "जीप"
+            },
+            "Gypsy": {
+              "Hindi": "जिप्सी"
+            },
+            "Bolero": {
+              "Hindi": "बोलेरो"
+            },
+            "Pickup": {
+              "Hindi": "पिकअप"
+            },
+            "Van": {
+              "Hindi": "वैन"
+            },
+            "Mini Bus": {
+              "Hindi": "मिनी बस"
+            },
+            "Mini Truck": {
+              "Hindi": "मिनी ट्रक"
+            },
+            "Medium Truck": {
+              "Hindi": "मध्यम ट्रक"
+            },
+            "Bus": {
+              "Hindi": "बस"
+            },
+            "Heavy Truck": {
+              "Hindi": "भारी ट्रक"
+            },
+            "Water Tanker": {
+              "Hindi": "पानी का टैंकर"
+            },
+            "Ambulance": {
+              "Hindi": "एम्बुलेंस"
+            },
+            "Fire Tender": {
+              "Hindi": "दमकल वाहन"
+            },
+            "Prison Van": {
+              "Hindi": "बंदी वाहन"
+            },
+            "Riot Control Vehicle": {
+              "Hindi": "दंगा नियंत्रण वाहन"
+            },
+            "Water Cannon": {
+              "Hindi": "वॉटर कैनन"
+            },
+            "Forensic Van": {
+              "Hindi": "फॉरेंसिक वैन"
+            },
+            "Armoured Vehicle": {
+              "Hindi": "बख्तरबंद वाहन"
+            },
+            "Crane": {
+              "Hindi": "क्रेन"
+            },
+            "Bicycle": {
+              "Hindi": "साइकिल"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 4,
+            "fullWidth": false
+          },
+          "enum": [
+            "Motorcycle",
+            "Scooter",
+            "Moped",
+            "Auto Rickshaw",
+            "Sedan",
+            "Hatchback",
+            "SUV",
+            "Jeep",
+            "Gypsy",
+            "Bolero",
+            "Pickup",
+            "Van",
+            "Mini Bus",
+            "Mini Truck",
+            "Medium Truck",
+            "Bus",
+            "Heavy Truck",
+            "Water Tanker",
+            "Ambulance",
+            "Fire Tender",
+            "Prison Van",
+            "Riot Control Vehicle",
+            "Water Cannon",
+            "Forensic Van",
+            "Armoured Vehicle",
+            "Crane",
+            "Bicycle"
+          ]
+        },
+        "f": {
+          "title": "For Other, Please mention Vehicle Type",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.ve !== undefined && this.ve !== null && (this.ve.indexOf(\"Other\") !== -1))",
+              "predicateObj": {
+                "id": "2b565fc6-112e-e26f-f2b8-789e7a4b2301",
+                "type": "group",
+                "children1": {
+                  "88a8998b-4567-489a-bcde-f1a041c4447a": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.ve",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Other"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अन्य होने पर वाहन का प्रकार लिखें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 3,
+            "fullWidth": false
+          }
+        },
+        "veh": {
+          "title": "Vehicle Category",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन की श्रेणी",
+              "enum": [
+                "दोपहिया वाहन",
+                "तिपहिया वाहन",
+                "हल्का मोटर वाहन (LMV)",
+                "मध्यम मोटर वाहन (MMV)",
+                "भारी मोटर वाहन (HMV)",
+                "विशेष प्रयोजन वाहन (SPV)",
+                "गैर-मोटर चालित वाहन"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Two Wheeler": {
+              "Hindi": "दोपहिया वाहन"
+            },
+            "Three Wheeler": {
+              "Hindi": "तिपहिया वाहन"
+            },
+            "Light Motor Vehicle (LMV)": {
+              "Hindi": "हल्का मोटर वाहन (LMV)"
+            },
+            "Medium Motor Vehicle (MMV)": {
+              "Hindi": "मध्यम मोटर वाहन (MMV)"
+            },
+            "Heavy Motor Vehicle (HMV)": {
+              "Hindi": "भारी मोटर वाहन (HMV)"
+            },
+            "Special Purpose Vehicle (SPV)": {
+              "Hindi": "विशेष प्रयोजन वाहन (SPV)"
+            },
+            "Non-Motorised Vehicle": {
+              "Hindi": "गैर-मोटर चालित वाहन"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 2,
+            "fullWidth": false
+          },
+          "enum": [
+            "Two Wheeler",
+            "Three Wheeler",
+            "Light Motor Vehicle (LMV)",
+            "Medium Motor Vehicle (MMV)",
+            "Heavy Motor Vehicle (HMV)",
+            "Special Purpose Vehicle (SPV)",
+            "Non-Motorised Vehicle"
+          ]
+        },
+        "fo": {
+          "title": "For Other, Please mention Vehicle Category",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.veh !== undefined && this.veh !== null && (this.veh.indexOf(\"Other\") !== -1))",
+              "predicateObj": {
+                "id": "5296aa9e-2c12-c5e0-2c9b-c455c851f2c2",
+                "type": "group",
+                "children1": {
+                  "898ab9bb-0123-4456-b89a-b1a041c7229f": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.veh",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Other"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अन्य होने पर वाहन की श्रेणी लिखें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 5,
+            "fullWidth": false
+          }
+        },
+        "m": {
+          "title": "Make",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कंपनी / ब्रांड"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 6,
+            "fullWidth": false
+          }
+        },
+        "mo": {
+          "title": "Model",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मॉडल"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 7,
+            "fullWidth": false
+          }
+        },
+        "va": {
+          "title": "Variant",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वेरिएंट"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 8,
+            "fullWidth": false
+          }
+        },
+        "c": {
+          "title": "Chassis Number",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "चेसिस नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 9,
+            "fullWidth": false
+          }
+        },
+        "e": {
+          "title": "Engine Number",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "इंजन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 10,
+            "fullWidth": false
+          }
+        },
+        "ma": {
+          "title": "Manufacturing Year",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "निर्माण वर्ष",
+              "enum": [
+                "2020",
+                "2021",
+                "2022",
+                "2023",
+                "2024",
+                "2025",
+                "2026",
+                "2019",
+                "2018",
+                "2017",
+                "2016",
+                "2015",
+                "2014",
+                "2013",
+                "2012",
+                "2011",
+                "2010",
+                "2009",
+                "2008",
+                "2007",
+                "2006",
+                "2005",
+                "2004",
+                "2003",
+                "2002",
+                "2001",
+                "2000",
+                "1999",
+                "1998",
+                "1997",
+                "1996",
+                "1995"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "2010": {
+              "Hindi": "2010"
+            },
+            "2011": {
+              "Hindi": "2011"
+            },
+            "2012": {
+              "Hindi": "2012"
+            },
+            "2013": {
+              "Hindi": "2013"
+            },
+            "2014": {
+              "Hindi": "2014"
+            },
+            "2015": {
+              "Hindi": "2015"
+            },
+            "2016": {
+              "Hindi": "2016"
+            },
+            "2017": {
+              "Hindi": "2017"
+            },
+            "2018": {
+              "Hindi": "2018"
+            },
+            "2019": {
+              "Hindi": "2019"
+            },
+            "2020": {
+              "Hindi": "2020"
+            },
+            "2021": {
+              "Hindi": "2021"
+            },
+            "2022": {
+              "Hindi": "2022"
+            },
+            "2023": {
+              "Hindi": "2023"
+            },
+            "2024": {
+              "Hindi": "2024"
+            },
+            "2025": {
+              "Hindi": "2025"
+            },
+            "2026": {
+              "Hindi": "2026"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 11,
+            "fullWidth": false
+          },
+          "enum": [
+            "2020",
+            "2021",
+            "2022",
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2019",
+            "2018",
+            "2017",
+            "2016",
+            "2015",
+            "2014",
+            "2013",
+            "2012",
+            "2011",
+            "2010",
+            "2009",
+            "2008",
+            "2007",
+            "2006",
+            "2005",
+            "2004",
+            "2003",
+            "2002",
+            "2001",
+            "2000",
+            "1999",
+            "1998",
+            "1997",
+            "1996",
+            "1995"
+          ]
+        },
+        "co": {
+          "title": "Colour",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "रंग",
+              "enum": [
+                "बेज",
+                "सफेद",
+                "नीला और सफेद",
+                "काला"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Beige": {
+              "Hindi": "बेज"
+            },
+            "White": {
+              "Hindi": "सफेद"
+            },
+            "Blue & White": {
+              "Hindi": "नीला और सफेद"
+            },
+            "Black": {
+              "Hindi": "काला"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 12,
+            "fullWidth": false
+          },
+          "enum": [
+            "Beige",
+            "White",
+            "Blue & White",
+            "Black"
+          ]
+        },
+        "cu": {
+          "title": "TOTAL RUN (K.M.)",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "शुरुआती ओडोमीटर रीडिंग (किमी)"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 16,
+            "fullWidth": false
+          }
+        },
+        "vehi": {
+          "title": "Vehicle Status",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन की स्थिति",
+              "enum": [
+                "उपलब्ध",
+                "आवंटित",
+                "रखरखाव में",
+                "मरम्मत में",
+                "निस्तारित / हटाया गया"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Available": {
+              "Hindi": "उपलब्ध"
+            },
+            "Allocated": {
+              "Hindi": "आवंटित"
+            },
+            "Under Maintenance": {
+              "Hindi": "रखरखाव में"
+            },
+            "Under Repair": {
+              "Hindi": "मरम्मत में"
+            },
+            "Disposed": {
+              "Hindi": "निस्तारित / हटाया गया"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 17,
+            "fullWidth": false
+          },
+          "enum": [
+            "Available",
+            "Allocated",
+            "Under Maintenance",
+            "Under Repair",
+            "Disposed"
+          ]
+        },
+        "rc": {
+          "title": "PHQ/LOGISTICS ORDER NO.",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "आरसी नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 18,
+            "fullWidth": false
+          }
+        },
+        "reg": {
+          "title": "DATE OF ALOTMENT OF VEHICLE",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पंजीकरण की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 19,
+            "fullWidth": false
+          }
+        },
+        "curr": {
+          "title": "Current Employee",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.ve !== undefined && this.ve !== null && (this.ve.indexOf(\"Car\") !== -1 || this.ve.indexOf(\"Jeep\") !== -1 || this.ve.indexOf(\"SUV\") !== -1 || this.ve.indexOf(\"Motorcycle\") !== -1))",
+              "predicateObj": {
+                "id": "c8039992-948c-0a49-8cab-f79fb3d7d37c",
+                "type": "group",
+                "children1": {
+                  "ab8a9bb8-cdef-4012-b456-71a041d654e3": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.ve",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Car",
+                          "Jeep",
+                          "SUV",
+                          "Motorcycle"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्तमान कर्मचारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 23,
+            "fullWidth": false
+          }
+        },
+        "em": {
+          "title": "Employee rank",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.ve !== undefined && this.ve !== null && (this.ve.indexOf(\"Car\") !== -1 || this.ve.indexOf(\"Jeep\") !== -1 || this.ve.indexOf(\"SUV\") !== -1 || this.ve.indexOf(\"Motorcycle\") !== -1))",
+              "predicateObj": {
+                "id": "c8039992-948c-0a49-8cab-f79fb3d7d37c",
+                "type": "group",
+                "children1": {
+                  "ab8a9bb8-cdef-4012-b456-71a041d654e3": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.ve",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Car",
+                          "Jeep",
+                          "SUV",
+                          "Motorcycle"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": false,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कर्मचारी का पद"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 24,
+            "fullWidth": false
+          }
+        },
+        "l": {
+          "title": "Last Service KM",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पिछली सर्विस पर किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 25,
+            "fullWidth": false
+          }
+        },
+        "la": {
+          "title": "Last Service Date",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पिछली सर्विस की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 26,
+            "fullWidth": false
+          }
+        },
+        "fue": {
+          "title": "Fuel Types",
+          "type": "array",
+          "description": "string_list",
+          "items": {
+            "type": "string"
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ईंधन का प्रकार",
+              "enum": [
+                "पेट्रोल",
+                "डीजल",
+                "सीएनजी",
+                "इलेक्ट्रिक",
+                "हाइब्रिड",
+                "अन्य"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Petrol": {
+              "Hindi": "पेट्रोल"
+            },
+            "Diesel": {
+              "Hindi": "डीजल"
+            },
+            "CNG": {
+              "Hindi": "सीएनजी"
+            },
+            "Electric": {
+              "Hindi": "इलेक्ट्रिक"
+            },
+            "Hybrid": {
+              "Hindi": "हाइब्रिड"
+            },
+            "Other": {
+              "Hindi": "अन्य"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 13,
+            "fullWidth": false
+          },
+          "enum": [
+            "Petrol",
+            "Diesel",
+            "CNG",
+            "Electric",
+            "Hybrid",
+            "Other"
+          ]
+        },
+        "vage": {
+          "title": "Vehicle Age",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if (this.ma != undefined) {    var today = new Date();    var manufactureDate = new Date(this.ma);    var age = today.getFullYear() - manufactureDate.getFullYear();    if (today.getMonth() < manufactureDate.getMonth() ||         (today.getMonth() == manufactureDate.getMonth() && today.getDate() < manufactureDate.getDate())) {        age--;    }    if (age <= 5) {        '0-5 Years'    } else if (age <= 10) {        '6-10 Years'    } else if (age <= 15) {        '11-15 Years'    } else if (age <= 20) {        '16-20 Years'    } else {        '20+ Years'    }}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन की आयु"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 15,
+            "fullWidth": false
+          }
+        },
+        "d": {
+          "title": "Due Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.la != null && this.ve == 'Motorcycle') {    var date = new Date(this.la);    date.setMonth(date.getMonth() + 6);    this.d = date.getTime();}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "देय तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 20,
+            "fullWidth": false
+          }
+        },
+        "las": {
+          "title": "Last Due Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.d != null) { var date = new Date(this.d);    date.setDate(date.getDate() + 15);    this.las = date.getTime();}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पिछली देय तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 21,
+            "fullWidth": false
+          }
+        },
+        "s": {
+          "title": "Service Status",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.d != null && this.las != null) {    var today = new Date();    today.setHours(0,0,0,0);    var dueDate = new Date(this.d);    dueDate.setHours(0,0,0,0);    var lastDueDate = new Date(this.las);    lastDueDate.setHours(0,0,0,0);    if(today > lastDueDate) {        this.s = 'OVERDUE';    }    else if(today >= dueDate) {        this.s = 'DUE';    }    else {        this.s = 'ON TIME';    }}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सर्विस की स्थिति"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 3,
+            "order": 22,
+            "fullWidth": false
+          }
+        }
+      },
+      "required": [],
+      "searchableKeys": [],
+      "order": [
+        "v",
+        "r",
+        "veh",
+        "f",
+        "ve",
+        "fo",
+        "m",
+        "mo",
+        "va",
+        "c",
+        "e",
+        "ma",
+        "co",
+        "fue",
+        "vage",
+        "cu",
+        "vehi",
+        "rc",
+        "reg",
+        "d",
+        "las",
+        "s",
+        "curr",
+        "em",
+        "l",
+        "la"
+      ],
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": true,
+    "linkableOnly": false,
+    "disableDelete": false,
+    "updatable": true,
+    "chatDisabled": false,
+    "createdOn": 1787809804902,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1796395949068,
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": false,
+      "storeLocalisedValues": true,
+      "mobileFormRenderingMode": "EAGER",
+      "autoLocalizationConfig": {
+        "enabled": true,
+        "harnessRule": "Translate all fields except Number and Date fields",
+        "languages": [
+          "Hindi"
+        ]
+      },
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "0. वाहन मास्टर सूची"
+      }
+    },
+    "versionId": "53b5bf20-eff2-11f1-b140-9330dca6cb1d",
+    "versionNumber": "43"
+  },
+  {
+    "groupId": "074159e8-db73-46e6-8b9e-5c342124d9f3",
+    "formId": "ae150bf7-c032-4cfe-bd63-77ffb982c01b",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "5. Vehicle Condemned or Disposal Form",
+    "schema": {
+      "title": "5. Vehicle Condemned or Disposal Form",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "d": {
+          "title": "Disposal Number",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "prefix": "LP-DPN-",
+                "format": "######",
+                "key": "1787817681367",
+                "reset": "never",
+                "length": 6
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "निस्तारण नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 0,
+            "fullWidth": false
+          }
+        },
+        "v": {
+          "title": "Vehicle Number",
+          "type": "string",
+          "description": "string_list",
+          "masterId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "vehi",
+                    "comparator": {
+                      "name": "IN"
+                    },
+                    "customValue": true,
+                    "value": [
+                      "Available",
+                      "Allocated",
+                      "Under Maintenance",
+                      "Under Repair"
+                    ],
+                    "searchQueryConfiguration": {
+                      "fieldType": "string",
+                      "generateAllStringMapperKeys": true,
+                      "wildCardQuery": false,
+                      "matchQuery": false,
+                      "from": 0.0,
+                      "to": 0.0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function only_Mate ( b ) {var bu =['Available','Allocated','Under Maintenance','Under Repair']; return ( b == 'Available','Allocated','Under Maintenance','Under Repair') ; } only_Mate ( this.vehi ) ;",
+          "filterOnConditionPojo": true,
+          "masterName": "0. Vehicle Master",
+          "columnName": "Registration Number",
+          "columnKey": "r",
+          "masterType": "FORM",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 1,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "di": {
+          "title": "Disposal Method",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "निस्तारण का तरीका",
+              "enum": [
+                "नीलामी",
+                "कबाड़ (स्क्रैप)",
+                "अन्य स्वीकृत तरीका"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Scrap": {
+              "Hindi": "कबाड़ (स्क्रैप)"
+            },
+            "Other Approved Method": {
+              "Hindi": "अन्य स्वीकृत तरीका"
+            },
+            "Auction": {
+              "Hindi": "नीलामी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 2,
+            "fullWidth": false
+          },
+          "enum": [
+            "Auction",
+            "Scrap",
+            "Other Approved Method"
+          ]
+        },
+        "p": {
+          "title": "Please Specify for Other Method",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.di !== undefined && this.di !== null && (this.di.indexOf(\"Other Approved Method\") !== -1))",
+              "predicateObj": {
+                "id": "2de62fea-d07d-7626-1993-9cd0f0aed7d5",
+                "type": "group",
+                "children1": {
+                  "9a8bb8b8-cdef-4012-b456-71a04240a8c7": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.di",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Other Approved Method"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अन्य तरीका होने पर विवरण लिखें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 3,
+            "fullWidth": false
+          }
+        },
+        "dis": {
+          "title": "Disposal Date",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "निस्तारण की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 4,
+            "fullWidth": false
+          }
+        },
+        "b": {
+          "title": "Buyer/Agency",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.di !== undefined && this.di !== null && (this.di.indexOf(\"Auction\") !== -1 || this.di.indexOf(\"Other Approved Method\") !== -1))",
+              "predicateObj": {
+                "id": "fc6e1a70-291c-7c54-fefd-bae24c9174a2",
+                "type": "group",
+                "children1": {
+                  "98baaba9-89ab-4cde-b012-31a06c5b43cd": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.di",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Auction",
+                          "Other Approved Method"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "खरीदार / एजेंसी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 5,
+            "fullWidth": false
+          }
+        },
+        "r": {
+          "title": "Reserve Value",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "आरक्षित मूल्य (न्यूनतम बोली)"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 6,
+            "fullWidth": false
+          }
+        },
+        "f": {
+          "title": "Final Disposal Value",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अंतिम निस्तारण मूल्य"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 7,
+            "fullWidth": false
+          }
+        },
+        "re": {
+          "title": "Receipt Number",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "रसीद नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 8,
+            "fullWidth": false
+          }
+        },
+        "fi": {
+          "title": "Final Status",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अंतिम स्थिति",
+              "enum": [
+                "निस्तारित",
+                "स्थानांतरित",
+                "कबाड़ में बदला गया",
+                "बंद"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Disposed": {
+              "Hindi": "निस्तारित"
+            },
+            "Transferred": {
+              "Hindi": "स्थानांतरित"
+            },
+            "Scrapped": {
+              "Hindi": "कबाड़ में बदला गया"
+            },
+            "Closed": {
+              "Hindi": "बंद"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 9,
+            "fullWidth": false
+          },
+          "enum": [
+            "Disposed",
+            "Transferred",
+            "Scrapped",
+            "Closed"
+          ]
+        },
+        "rem": {
+          "title": "Remarks",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कोई अन्य जानकारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 10,
+            "fullWidth": false
+          }
+        },
+        "a": {
+          "title": "Approval Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "condition": "var flag = !(this.a != null && this.dis != null && (this.a < this.dis ));flag;",
+              "action": "VALIDATE",
+              "actionConfig": {
+                "errorMessage": "Kindly enter Date greater than Disposal Date"
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मंजूरी की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 10,
+            "fullWidth": false
+          }
+        },
+        "ve": {
+          "title": "Vehicle status final",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE",
+            "answer": "Disposed"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन की अंतिम स्थिति"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 12,
+            "fullWidth": false
+          }
+        }
+      },
+      "required": [
+        "v",
+        "di",
+        "dis"
+      ],
+      "searchableKeys": [],
+      "order": [
+        "d",
+        "v",
+        "di",
+        "p",
+        "dis",
+        "b",
+        "r",
+        "f",
+        "re",
+        "fi",
+        "a",
+        "rem",
+        "ve"
+      ],
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": false,
+    "linkableOnly": false,
+    "disableDelete": true,
+    "updatable": false,
+    "chatDisabled": false,
+    "statuses": [
+      "Disposal Request Raised",
+      "Disposal Request Approved"
+    ],
+    "createdOn": 1787818067115,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1796627388502,
+    "workflowId": "a9e29b02-46c4-4912-a0c6-24f7b60606df",
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "formBubbleSetting": {
+        "statusPreviewConfiguration": {
+          "Disposal Request Raised": {
+            "fontColor": "#008080",
+            "backgroundColor": "#e5f2f2"
+          }
+        }
+      },
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": true,
+      "storeLocalisedValues": true,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "5. वाहन को अनुपयोगी घोषित करने एवं निपटान प्रपत्रर",
+        "statuses": [
+          "निपटान अनुरोध उठाया गया",
+          "निपटान अनुरोध स्वीकृत"
+        ]
+      }
+    },
+    "localisationMapForStatuses": {
+      "Disposal Request Raised": {
+        "Hindi": "निपटान अनुरोध उठाया गया"
+      },
+      "Disposal Request Approved": {
+        "Hindi": "निपटान अनुरोध स्वीकृत"
+      }
+    },
+    "versionId": "305c5490-f20d-11f1-afa4-1183c4e6979c",
+    "versionNumber": "18"
+  },
+  {
+    "groupId": "074159e8-db73-46e6-8b9e-5c342124d9f3",
+    "formId": "da015b1a-8424-4e2b-b241-864abee0ac28",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "1. Vehicle Allocation Form",
+    "schema": {
+      "title": "1. Vehicle Allocation Form",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "a": {
+          "title": "Allocation Number",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "prefix": "L-ALO-",
+                "format": "#####",
+                "key": "1787811188597",
+                "reset": "never",
+                "length": 5
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "आवंटन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 0,
+            "fullWidth": false
+          }
+        },
+        "v": {
+          "title": "Vehicle Number",
+          "type": "string",
+          "description": "string_list",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "vehi",
+                    "comparator": {
+                      "name": "EQUALS"
+                    },
+                    "customValue": true,
+                    "value": "Available",
+                    "searchQueryConfiguration": {
+                      "fieldType": "string",
+                      "generateAllStringMapperKeys": true,
+                      "wildCardQuery": false,
+                      "matchQuery": false,
+                      "from": 0.0,
+                      "to": 0.0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function only_Mate ( b ) {var bu ='Available' ; return ( b == 'Available' ) ; } only_Mate ( this.vehi ) ;",
+          "filterOnConditionPojo": true,
+          "columnName": "Registration Number",
+          "columnKey": "r",
+          "masterType": "FORM",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन नंबर"
+            }
+          },
+          "comparatorType": {
+            "name": "EQUALS"
+          },
+          "searchQueryConfiguration": {
+            "fieldType": "string",
+            "from": 0.0,
+            "to": 0.0
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 4,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "al": {
+          "title": "Allocated Unit/Section",
+          "type": "string",
+          "description": "string_list",
+          "masterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+          "masterName": "EMPLOYEES",
+          "columnName": "Unit Thana Name",
+          "columnKey": "u",
+          "masterType": "USER",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "जिस यूनिट / शाखा को आवंटित किया गया"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 6,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "o": {
+          "title": "Officer/Employee",
+          "type": "string",
+          "description": "string_list",
+          "masterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+          "masterName": "EMPLOYEES",
+          "columnName": "Name",
+          "columnKey": "name",
+          "masterType": "USER",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अधिकारी / कर्मचारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 7,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "p": {
+          "title": "Purpose",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "उद्देश्य",
+              "enum": [
+                "सरकारी ड्यूटी",
+                "गश्त ड्यूटी",
+                "प्रशासनिक ड्यूटी",
+                "एस्कॉर्ट ड्यूटी",
+                "आपातकालीन ड्यूटी",
+                "वीआईपी / वीवीआईपी ड्यूटी",
+                "फील्ड ड्यूटी",
+                "अस्थायी आवंटन"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Official Duty": {
+              "Hindi": "सरकारी ड्यूटी"
+            },
+            "Patrol Duty": {
+              "Hindi": "गश्त ड्यूटी"
+            },
+            "Administrative Duty": {
+              "Hindi": "प्रशासनिक ड्यूटी"
+            },
+            "Escort Duty": {
+              "Hindi": "एस्कॉर्ट ड्यूटी"
+            },
+            "Emergency Duty": {
+              "Hindi": "आपातकालीन ड्यूटी"
+            },
+            "VIP/VVIP Duty": {
+              "Hindi": "वीआईपी / वीवीआईपी ड्यूटी"
+            },
+            "Field Duty": {
+              "Hindi": "फील्ड ड्यूटी"
+            },
+            "Temporary Allocation": {
+              "Hindi": "अस्थायी आवंटन"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 8,
+            "fullWidth": false
+          },
+          "enum": [
+            "Official Duty",
+            "Patrol Duty",
+            "Administrative Duty",
+            "Escort Duty",
+            "Emergency Duty",
+            "VIP/VVIP Duty",
+            "Field Duty",
+            "Temporary Allocation"
+          ]
+        },
+        "f": {
+          "title": "Temporary Allocation Reason",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "condition": "(this.p !== undefined && this.p !== null && (this.p.indexOf(\"Temporary Allocation\") !== -1))",
+              "predicateObj": {
+                "id": "3c499e0e-0112-f2d6-b78a-a81dcc1ef1a0",
+                "type": "group",
+                "children1": {
+                  "8b8989a8-89ab-4cde-b012-31a041dded31": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.p",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Temporary Allocation"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अस्थायी आवंटन का कारण"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 9,
+            "fullWidth": false
+          }
+        },
+        "all": {
+          "title": "Allocation Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "condition": "(this.p !== undefined && this.p !== null && (this.p.indexOf(\"Official Duty\") !== -1 || this.p.indexOf(\"Patrol Duty\") !== -1 || this.p.indexOf(\"Administrative Duty\") !== -1 || this.p.indexOf(\"Escort Duty\") !== -1 || this.p.indexOf(\"Emergency Duty\") !== -1 || this.p.indexOf(\"VIP/VVIP Duty\") !== -1 || this.p.indexOf(\"Field Duty\") !== -1))",
+              "predicateObj": {
+                "id": "9fae69ac-29fe-2f55-add4-0e2583e13089",
+                "type": "group",
+                "children1": {
+                  "8aa8998b-4567-489a-bcde-f1a19c9805ed": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.p",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Official Duty",
+                          "Patrol Duty",
+                          "Administrative Duty",
+                          "Escort Duty",
+                          "Emergency Duty",
+                          "VIP/VVIP Duty",
+                          "Field Duty"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "आवंटन की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 12,
+            "fullWidth": false
+          }
+        },
+        "e": {
+          "title": "Expected Return Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "condition": "var flag = !(this.e != null && this.all != null && (this.e < this.all ));flag;",
+              "action": "VALIDATE",
+              "actionConfig": {
+                "errorMessage": "Kindly enter Date greater than Allocation Date"
+              }
+            },
+            {
+              "condition": "(this.p !== undefined && this.p !== null && (this.p.indexOf(\"Official Duty\") !== -1 || this.p.indexOf(\"Patrol Duty\") !== -1 || this.p.indexOf(\"Administrative Duty\") !== -1 || this.p.indexOf(\"Escort Duty\") !== -1 || this.p.indexOf(\"Emergency Duty\") !== -1 || this.p.indexOf(\"VIP/VVIP Duty\") !== -1 || this.p.indexOf(\"Field Duty\") !== -1))",
+              "predicateObj": {
+                "id": "9fae69ac-29fe-2f55-add4-0e2583e13089",
+                "type": "group",
+                "children1": {
+                  "8aa8998b-4567-489a-bcde-f1a19c9805ed": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.p",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Official Duty",
+                          "Patrol Duty",
+                          "Administrative Duty",
+                          "Escort Duty",
+                          "Emergency Duty",
+                          "VIP/VVIP Duty",
+                          "Field Duty"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वापसी की संभावित तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 13,
+            "fullWidth": false
+          }
+        },
+        "h": {
+          "title": "Handover KM",
+          "type": "number",
+          "description": "number",
+          "predicates": [
+            {
+              "condition": "(this.h == null || this.h === '' || this.l == null || this.l === '' || Number(this.h) >= Number(this.l))",
+              "action": "VALIDATE",
+              "actionConfig": {
+                "errorMessage": "Handover KM cannot be less than Current KM"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "सौंपते समय किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 15,
+            "fullWidth": false
+          }
+        },
+        "ve": {
+          "title": "Vehicle Condition",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन की हालत",
+              "enum": [
+                "अच्छी",
+                "ठीक-ठाक",
+                "ध्यान देने की ज़रूरत"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Good": {
+              "Hindi": "अच्छी"
+            },
+            "Fair": {
+              "Hindi": "ठीक-ठाक"
+            },
+            "Requires Attention": {
+              "Hindi": "ध्यान देने की ज़रूरत"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 16,
+            "fullWidth": false
+          },
+          "enum": [
+            "Good",
+            "Fair",
+            "Requires Attention"
+          ]
+        },
+        "r": {
+          "title": "Remarks",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कोई अन्य जानकारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 17,
+            "fullWidth": false
+          }
+        },
+        "re": {
+          "title": "Return Details:",
+          "type": "string",
+          "description": "label",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वापसी की जानकारी:"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 12,
+            "order": 18,
+            "fullWidth": false
+          }
+        },
+        "ac": {
+          "title": "Actual Return Date",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वास्तविक वापसी की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 19,
+            "fullWidth": false
+          }
+        },
+        "veh": {
+          "title": "Vehicle Status At Return",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "GONE",
+            "answer": "Available"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वापसी के समय वाहन की स्थिति",
+              "enum": [
+                "उपलब्ध"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "Available": {
+              "Hindi": "उपलब्ध"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 20,
+            "fullWidth": false
+          },
+          "enum": [
+            "Available"
+          ]
+        },
+        "vehi": {
+          "title": "Vehicle Status",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE",
+            "answer": "Allocated"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन की स्थिति"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 21,
+            "fullWidth": false
+          }
+        },
+        "l": {
+          "title": "Current KM",
+          "type": "number",
+          "description": "number",
+          "columnName": "Current KM",
+          "columnKey": "cu",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्तमान किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 14,
+            "fullWidth": false
+          }
+        },
+        "vehic": {
+          "title": "Vehicle Type",
+          "type": "string",
+          "description": "textfield",
+          "columnName": "Vehicle Type",
+          "columnKey": "ve",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन का प्रकार"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 5,
+            "fullWidth": false
+          }
+        },
+        "ret": {
+          "title": "Return KM",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "GONE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वापसी पर किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 22,
+            "fullWidth": false
+          }
+        },
+        "t": {
+          "title": "Temporary Allocation Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "condition": "(this.p !== undefined && this.p !== null && (this.p.indexOf(\"Temporary Allocation\") !== -1))",
+              "predicateObj": {
+                "id": "3c499e0e-0112-f2d6-b78a-a81dcc1ef1a0",
+                "type": "group",
+                "children1": {
+                  "8b8989a8-89ab-4cde-b012-31a041dded31": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.p",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Temporary Allocation"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अस्थायी आवंटन की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 10,
+            "fullWidth": false
+          }
+        },
+        "te": {
+          "title": "Temporary Return Date",
+          "type": "number",
+          "description": "timestamp",
+          "predicates": [
+            {
+              "condition": "(this.p !== undefined && this.p !== null && (this.p.indexOf(\"Temporary Allocation\") !== -1))",
+              "predicateObj": {
+                "id": "3c499e0e-0112-f2d6-b78a-a81dcc1ef1a0",
+                "type": "group",
+                "children1": {
+                  "8b8989a8-89ab-4cde-b012-31a041dded31": {
+                    "type": "rule",
+                    "properties": {
+                      "field": "this.p",
+                      "operator": "multiselect_any_in",
+                      "value": [
+                        [
+                          "Temporary Allocation"
+                        ]
+                      ],
+                      "valueSrc": [
+                        "value"
+                      ],
+                      "valueError": [
+                        null
+                      ],
+                      "valueType": [
+                        "multiselect"
+                      ]
+                    }
+                  }
+                }
+              },
+              "action": "APPLY_ACCESS_MATRIX",
+              "actionConfig": {
+                "accessMatrix": {
+                  "mandatory": true,
+                  "readOnly": false,
+                  "visibility": "VISIBLE"
+                }
+              }
+            }
+          ],
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "अस्थायी वापसी की तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 11,
+            "fullWidth": false
+          }
+        },
+        "d": {
+          "title": "Duty ID",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 1,
+            "fullWidth": false
+          }
+        },
+        "du": {
+          "title": "Duty Type",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 2,
+            "fullWidth": false
+          }
+        },
+        "dut": {
+          "title": "Duty Address",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 3,
+            "fullWidth": false
+          }
+        }
+      },
+      "required": [],
+      "searchableKeys": [
+        "r"
+      ],
+      "masterId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+      "masterName": "0. Vehicle Master",
+      "masterType": "FORM",
+      "order": [
+        "a",
+        "d",
+        "du",
+        "dut",
+        "v",
+        "vehic",
+        "al",
+        "o",
+        "p",
+        "f",
+        "t",
+        "te",
+        "all",
+        "e",
+        "l",
+        "h",
+        "ve",
+        "r",
+        "re",
+        "ac",
+        "veh",
+        "vehi",
+        "ret"
+      ],
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": false,
+    "linkableOnly": false,
+    "disableDelete": true,
+    "updatable": false,
+    "chatDisabled": false,
+    "statuses": [
+      "Vehicle Allocated",
+      "Vehicle Returned",
+      "Vehicle Request Submitted"
+    ],
+    "createdOn": 1787811663654,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1798031402921,
+    "workflowId": "f12d2955-00d7-4b01-889f-b0dc4121aec9",
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "formBubbleSetting": {
+        "statusPreviewConfiguration": {
+          "Vehicle Allocated": {
+            "fontColor": "#b76c2d",
+            "backgroundColor": "#f7f0ea"
+          },
+          "Vehicle Request Submitted": {
+            "fontColor": "#54a9ff",
+            "backgroundColor": "#edf6ff"
+          }
+        }
+      },
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": true,
+      "storeLocalisedValues": true,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "1. वाहन आवंटन प्रपत्र",
+        "statuses": [
+          "वाहन आवंटित",
+          "वाहन वापस किया गया"
+        ]
+      }
+    },
+    "localisationMapForStatuses": {
+      "Vehicle Allocated": {
+        "Hindi": "वाहन आवंटित"
+      },
+      "Vehicle Returned": {
+        "Hindi": "वाहन वापस किया गया"
+      },
+      "Vehicle Request Submitted": {}
+    },
+    "versionId": "2a2aa0a0-fed2-11f1-8fd1-d50d3b4e331e",
+    "versionNumber": "39"
+  },
+  {
+    "groupId": "074159e8-db73-46e6-8b9e-5c342124d9f3",
+    "formId": "f6798138-c481-4933-a6ea-347c4deb4660",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "2. Fuel Entry Form",
+    "schema": {
+      "title": "2. Fuel Entry Form",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "f": {
+          "title": "Fuel Transaction Number",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "prefix": "LP-FL-",
+                "format": "#####",
+                "key": "1787811976403",
+                "reset": "never",
+                "length": 5
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "ईंधन लेन-देन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 0,
+            "fullWidth": false
+          }
+        },
+        "v": {
+          "title": "Vehicle Number",
+          "type": "string",
+          "description": "string_list",
+          "masterId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "vehi",
+                    "comparator": {
+                      "name": "IN"
+                    },
+                    "customValue": true,
+                    "value": [
+                      "Available",
+                      "Allocated"
+                    ],
+                    "searchQueryConfiguration": {
+                      "fieldType": "string",
+                      "generateAllStringMapperKeys": true,
+                      "wildCardQuery": false,
+                      "matchQuery": false,
+                      "from": 0.0,
+                      "to": 0.0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function only_Mate ( b ) {var bu =['Available','Allocated'] ; return ( b == 'Available','Allocated' ) ; } only_Mate ( this.vehi ) ;",
+          "filterOnConditionPojo": true,
+          "masterName": "0. Vehicle Master",
+          "columnName": "Registration Number",
+          "columnKey": "r",
+          "masterType": "FORM",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वाहन नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 1,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "d": {
+          "title": "Date",
+          "type": "number",
+          "description": "timestamp",
+          "dateOnly": true,
+          "format": "dd-MM-yyyy",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "तारीख"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 2,
+            "fullWidth": false
+          }
+        },
+        "q": {
+          "title": "Quantity",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "मात्रा (लीटर)"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 4,
+            "fullWidth": false
+          }
+        },
+        "r": {
+          "title": "Rate",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "दर (प्रति लीटर)"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 5,
+            "fullWidth": false
+          }
+        },
+        "t": {
+          "title": "Total Amount",
+          "type": "number",
+          "description": "number",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if ( this.q !=null && this.r !=null ) { this.q * this.r }"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कुल राशि"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 6,
+            "fullWidth": false
+          }
+        },
+        "fue": {
+          "title": "Fuel Station",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पेट्रोल पंप / ईंधन स्टेशन"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 7,
+            "fullWidth": false
+          }
+        },
+        "fuel": {
+          "title": "Fuel Slip Number",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ईंधन पर्ची नंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 8,
+            "fullWidth": false
+          }
+        },
+        "re": {
+          "title": "Remarks",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कोई अन्य जानकारी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 9,
+            "fullWidth": false
+          }
+        },
+        "fuelt": {
+          "title": "Fuel Types",
+          "type": "array",
+          "description": "string_list",
+          "items": {
+            "type": "string"
+          },
+          "columnName": "Fuel Types",
+          "columnKey": "fue",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ईंधन का प्रकार"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 3,
+            "fullWidth": false
+          },
+          "enum": []
+        },
+        "month": {
+          "title": "Month",
+          "type": "string",
+          "description": "string_list",
+          "filterOnConditionPojo": false,
+          "sortOptions": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "function get_month ( ) {var mon = ['January','February','March','April','May','June','July','August','September','October','November','December'];return mon[new Date (this._$createdOn) .getMonth ( ) ];} get_month ( ) ;",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "महीना",
+              "enum": [
+                "जनवरी",
+                "फ़रवरी",
+                "मार्च",
+                "अप्रैल",
+                "मई",
+                "जून",
+                "जुलाई",
+                "अगस्त",
+                "सितंबर",
+                "अक्टूबर",
+                "नवंबर",
+                "दिसंबर"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "January": {
+              "Hindi": "जनवरी"
+            },
+            "February": {
+              "Hindi": "फ़रवरी"
+            },
+            "March": {
+              "Hindi": "मार्च"
+            },
+            "April": {
+              "Hindi": "अप्रैल"
+            },
+            "May": {
+              "Hindi": "मई"
+            },
+            "June": {
+              "Hindi": "जून"
+            },
+            "July": {
+              "Hindi": "जुलाई"
+            },
+            "August": {
+              "Hindi": "अगस्त"
+            },
+            "September": {
+              "Hindi": "सितंबर"
+            },
+            "October": {
+              "Hindi": "अक्टूबर"
+            },
+            "November": {
+              "Hindi": "नवंबर"
+            },
+            "December": {
+              "Hindi": "दिसंबर"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 13,
+            "fullWidth": false
+          },
+          "enum": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May",
+            "June",
+            "July",
+            "August",
+            "September",
+            "October",
+            "November",
+            "December"
+          ]
+        },
+        "year": {
+          "title": "Year",
+          "type": "string",
+          "description": "string_list",
+          "filterOnConditionPojo": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "function get_year ( ) {return new Date (this._$createdOn) .getFullYear ( ) ;} String ( get_year ( ) ) ;",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्ष",
+              "enum": [
+                "2023",
+                "2024",
+                "2025",
+                "2026",
+                "2027",
+                "2028",
+                "2029",
+                "2030"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "2023": {
+              "Hindi": "2023"
+            },
+            "2024": {
+              "Hindi": "2024"
+            },
+            "2025": {
+              "Hindi": "2025"
+            },
+            "2026": {
+              "Hindi": "2026"
+            },
+            "2027": {
+              "Hindi": "2027"
+            },
+            "2028": {
+              "Hindi": "2028"
+            },
+            "2029": {
+              "Hindi": "2029"
+            },
+            "2030": {
+              "Hindi": "2030"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 14,
+            "fullWidth": false
+          },
+          "enum": [
+            "2023",
+            "2024",
+            "2025",
+            "2026",
+            "2027",
+            "2028",
+            "2029",
+            "2030"
+          ]
+        },
+        "Mon_Year": {
+          "title": "MonthYear",
+          "type": "string",
+          "description": "textfield",
+          "filterOnConditionPojo": false,
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.month && this.year){this.month + '-' + this.year}",
+                "optionFilterForMultipleKeys": false
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "autoPopulateDependentKeys": false,
+          "localisationMap": {
+            "Hindi": {
+              "title": "महीना और वर्ष"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 15,
+            "fullWidth": false
+          }
+        },
+        "c": {
+          "title": "Current KM",
+          "type": "number",
+          "description": "number",
+          "columnName": "Current KM",
+          "columnKey": "cu",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "वर्तमान किमी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 4,
+            "fullWidth": false
+          }
+        },
+        "n": {
+          "title": "Net Km Calculate",
+          "type": "number",
+          "description": "number",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.c !=null && this.k != null){this.k-this.c}"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "कुल चले किमी (नेट किमी)"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 8,
+            "fullWidth": false
+          }
+        }
+      },
+      "required": [
+        "v"
+      ],
+      "searchableKeys": [
+        "r"
+      ],
+      "masterId": "ad4a58f5-050f-4b52-b0e8-624b754a4273",
+      "masterName": "0. Vehicle Master",
+      "masterType": "FORM",
+      "order": [
+        "f",
+        "v",
+        "d",
+        "fuelt",
+        "c",
+        "q",
+        "r",
+        "n",
+        "t",
+        "fue",
+        "fuel",
+        "re",
+        "month",
+        "year",
+        "Mon_Year"
+      ],
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": false,
+    "linkableOnly": false,
+    "disableDelete": true,
+    "updatable": false,
+    "chatDisabled": false,
+    "statuses": [
+      "Fuel Entry Recorded"
+    ],
+    "createdOn": 1787812254257,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1796627387097,
+    "workflowId": "3b325fde-a8a1-40d6-b7c5-bb00b755e54c",
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "formBubbleSetting": {
+        "statusPreviewConfiguration": {
+          "Fuel Entry Recorded": {
+            "fontColor": "#15a9bb",
+            "backgroundColor": "#e7f6f8"
+          }
+        }
+      },
+      "sectionArrayPresent": true,
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": true,
+      "storeLocalisedValues": true,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "2. ईंधन प्रविष्टि प्रपत्र",
+        "statuses": [
+          "ईंधन प्रविष्टि दर्ज की गई"
+        ]
+      }
+    },
+    "localisationMapForStatuses": {
+      "Fuel Entry Recorded": {
+        "Hindi": "ईंधन प्रविष्टि दर्ज की गई"
+      }
+    },
+    "versionId": "2f85cab0-f20d-11f1-afa4-1183c4e6979c",
+    "versionNumber": "35"
+  }
+]
