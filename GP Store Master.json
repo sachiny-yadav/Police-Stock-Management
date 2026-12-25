@@ -1,0 +1,1184 @@
+{
+  "groupId": "7a026aac-d56b-4f49-9ac9-d9096eb030ef",
+  "formId": "89423b0e-68a2-437c-b9e6-7d56e362f6d2",
+  "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+  "name": "GP Item & Uniform Master",
+  "schema": {
+    "title": "GP Item & Uniform Master",
+    "type": "object",
+    "description": "form",
+    "properties": {
+      "it": {
+        "title": "Item Code",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "वस्तु कोड"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 0,
+          "fullWidth": false
+        }
+      },
+      "ite": {
+        "title": "Item Name",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "वस्तु का नाम"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 1,
+          "fullWidth": false
+        }
+      },
+      "s": {
+        "title": "Register",
+        "type": "string",
+        "description": "string_list",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "जीपी-1",
+              "जीपी-2",
+              "जीपी-3",
+              "आधुनिकीकरण",
+              "सीसीटीएनएस कार्यालय",
+              "दंगा रजिस्टर",
+              "अन्य विभागीय रजिस्टर"
+            ],
+            "title": "रजिस्टर"
+          }
+        },
+        "enumListLocalisationMap": {
+          "GP-1": {
+            "Hindi": "जीपी-1"
+          },
+          "GP-2": {
+            "Hindi": "जीपी-2"
+          },
+          "GP-3": {
+            "Hindi": "जीपी-3"
+          },
+          "Adhunikaran": {
+            "Hindi": "आधुनिकीकरण"
+          },
+          "CCTNS Karyalay": {
+            "Hindi": "सीसीटीएनएस कार्यालय"
+          },
+          "Danga Register": {
+            "Hindi": "दंगा रजिस्टर"
+          },
+          "Other Departmental Registers": {
+            "Hindi": "अन्य विभागीय रजिस्टर"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 2,
+          "fullWidth": false
+        },
+        "enum": [
+          "जीपी-1",
+          "जीपी-2",
+          "जीपी-3",
+          "आधुनिकीकरण",
+          "सीसीटीएनएस कार्यालय",
+          "दंगा रजिस्टर",
+          "अन्य विभागीय रजिस्टर"
+        ]
+      },
+      "c": {
+        "title": "Category",
+        "type": "string",
+        "description": "string_list",
+        "masterType": "FORM",
+        "predicates": [
+          {
+            "action": "OPTION_FILTER",
+            "actionConfig": {
+              "filterMap": {
+                "जीपी-1": [
+                  "गद्देदार प्लास्टिक कुर्सी",
+                  "स्कैनर",
+                  "किताबों की अलमारी",
+                  "प्रिंटर",
+                  "अलमारी",
+                  "घूमने वाली कुर्सी",
+                  "दीवार फोटो फ्रेम",
+                  "फोरेंसिक किट",
+                  "कंप्यूटर टेबल",
+                  "आरओ (जल शोधक)"
+                ],
+                "जीपी-2": [
+                  "इन्वर्टर बैटरी",
+                  "इन्वर्टर ट्रॉली",
+                  "प्रोजेक्टर",
+                  "लकड़ी की मजिस्ट्रेट कुर्सी",
+                  "पोर्टेबल जनरेटर",
+                  "छत का पंखा",
+                  "बॉडी बैग"
+                ],
+                "जीपी-3": [
+                  "फॉगिंग मशीन",
+                  "चौकीदार हेतु साइकिल",
+                  "स्टैंड वाला पंखा",
+                  "पीए सिस्टम (सार्वजनिक उद्घोषणा प्रणाली)",
+                  "स्टील रैक",
+                  "रेफ्रिजरेटर",
+                  "वाटर डिस्पेंसर",
+                  "दीवार घड़ी",
+                  "एलईडी सर्चलाइट"
+                ],
+                "आधुनिकीकरण": [
+                  "लागू नहीं"
+                ],
+                "सीसीटीएनएस कार्यालय": [
+                  "लागू नहीं"
+                ],
+                "दंगा रजिस्टर": [
+                  "लागू नहीं"
+                ],
+                "अन्य विभागीय रजिस्टर": [
+                  "लागू नहीं"
+                ]
+              },
+              "field": "s"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "गद्देदार प्लास्टिक कुर्सी",
+              "स्कैनर",
+              "किताबों की अलमारी",
+              "प्रिंटर",
+              "अलमारी",
+              "घूमने वाली कुर्सी",
+              "दीवार फोटो फ्रेम",
+              "फोरेंसिक किट",
+              "कंप्यूटर टेबल",
+              "आरओ (जल शोधक)",
+              "इन्वर्टर बैटरी",
+              "इन्वर्टर ट्रॉली",
+              "प्रोजेक्टर",
+              "लकड़ी की मजिस्ट्रेट कुर्सी",
+              "पोर्टेबल जनरेटर",
+              "छत का पंखा",
+              "बॉडी बैग",
+              "फॉगिंग मशीन",
+              "चौकीदार हेतु साइकिल",
+              "स्टैंड वाला पंखा",
+              "पीए सिस्टम (सार्वजनिक उद्घोषणा प्रणाली)",
+              "स्टील रैक",
+              "रेफ्रिजरेटर",
+              "वाटर डिस्पेंसर",
+              "दीवार घड़ी",
+              "एलईडी सर्चलाइट",
+              "लागू नहीं"
+            ],
+            "title": "श्रेणी"
+          }
+        },
+        "enumListLocalisationMap": {
+          "Plastic Chair With Cushion": {
+            "Hindi": "गद्देदार प्लास्टिक कुर्सी"
+          },
+          "Scanner": {
+            "Hindi": "स्कैनर"
+          },
+          "Bookshelf": {
+            "Hindi": "किताबों की अलमारी"
+          },
+          "Printer": {
+            "Hindi": "प्रिंटर"
+          },
+          "Almirah": {
+            "Hindi": "अलमारी"
+          },
+          "Revolving Chair": {
+            "Hindi": "घूमने वाली कुर्सी"
+          },
+          "Photo Wall Frame": {
+            "Hindi": "दीवार फोटो फ्रेम"
+          },
+          "Forensic Kit": {
+            "Hindi": "फोरेंसिक किट"
+          },
+          "Computer Table": {
+            "Hindi": "कंप्यूटर टेबल"
+          },
+          "RO": {
+            "Hindi": "आरओ (जल शोधक)"
+          },
+          "Inverter Battery": {
+            "Hindi": "इन्वर्टर बैटरी"
+          },
+          "Inverter Trolley": {
+            "Hindi": "इन्वर्टर ट्रॉली"
+          },
+          "Projector": {
+            "Hindi": "प्रोजेक्टर"
+          },
+          "Wooden Magistrate Chair": {
+            "Hindi": "लकड़ी की मजिस्ट्रेट कुर्सी"
+          },
+          "Portable Generator": {
+            "Hindi": "पोर्टेबल जनरेटर"
+          },
+          "Ceiling Fan": {
+            "Hindi": "छत का पंखा"
+          },
+          "Body Bag": {
+            "Hindi": "बॉडी बैग"
+          },
+          "Fogging Machine": {
+            "Hindi": "फॉगिंग मशीन"
+          },
+          "Bicycle for Chowkidar": {
+            "Hindi": "चौकीदार हेतु साइकिल"
+          },
+          "Pedestal Fan": {
+            "Hindi": "स्टैंड वाला पंखा"
+          },
+          "PA System": {
+            "Hindi": "पीए सिस्टम (सार्वजनिक उद्घोषणा प्रणाली)"
+          },
+          "Steel Rack": {
+            "Hindi": "स्टील रैक"
+          },
+          "Refrigerator": {
+            "Hindi": "रेफ्रिजरेटर"
+          },
+          "Water Dispenser": {
+            "Hindi": "वाटर डिस्पेंसर"
+          },
+          "Wall Clock": {
+            "Hindi": "दीवार घड़ी"
+          },
+          "LED Searchlight": {
+            "Hindi": "एलईडी सर्चलाइट"
+          },
+          "NA": {
+            "Hindi": "लागू नहीं"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 3,
+          "fullWidth": false
+        },
+        "enum": [
+          "गद्देदार प्लास्टिक कुर्सी",
+          "स्कैनर",
+          "किताबों की अलमारी",
+          "प्रिंटर",
+          "अलमारी",
+          "घूमने वाली कुर्सी",
+          "दीवार फोटो फ्रेम",
+          "फोरेंसिक किट",
+          "कंप्यूटर टेबल",
+          "आरओ (जल शोधक)",
+          "इन्वर्टर बैटरी",
+          "इन्वर्टर ट्रॉली",
+          "प्रोजेक्टर",
+          "लकड़ी की मजिस्ट्रेट कुर्सी",
+          "पोर्टेबल जनरेटर",
+          "छत का पंखा",
+          "बॉडी बैग",
+          "फॉगिंग मशीन",
+          "चौकीदार हेतु साइकिल",
+          "स्टैंड वाला पंखा",
+          "पीए सिस्टम (सार्वजनिक उद्घोषणा प्रणाली)",
+          "स्टील रैक",
+          "रेफ्रिजरेटर",
+          "वाटर डिस्पेंसर",
+          "दीवार घड़ी",
+          "एलईडी सर्चलाइट",
+          "लागू नहीं"
+        ]
+      },
+      "d": {
+        "title": "Description",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "विवरण"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 5,
+          "fullWidth": false
+        }
+      },
+      "u": {
+        "title": "Unit of Measurement",
+        "type": "string",
+        "description": "string_list",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "संख्या",
+              "जोड़ी",
+              "सेट",
+              "किलोग्राम",
+              "लीटर",
+              "मीटर"
+            ],
+            "title": "मापन की इकाई"
+          }
+        },
+        "enumListLocalisationMap": {
+          "Set": {
+            "Hindi": "सेट"
+          },
+          "Meter": {
+            "Hindi": "मीटर"
+          },
+          "Nos.": {
+            "Hindi": "संख्या"
+          },
+          "Litre": {
+            "Hindi": "लीटर"
+          },
+          "Kg": {
+            "Hindi": "किलोग्राम"
+          },
+          "Pair": {
+            "Hindi": "जोड़ी"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 6,
+          "fullWidth": false
+        },
+        "enum": [
+          "Nos.",
+          "Pair",
+          "Set",
+          "Kg",
+          "Litre",
+          "Meter"
+        ]
+      },
+      "st": {
+        "title": "Stock Issued",
+        "type": "number",
+        "description": "number",
+        "predicates": [
+          {
+            "condition": "var val = CustomFuncs.parseFormattedNumber(this.st);var flag = !(this.st != null && (isNaN(val) || val < 0 ));flag;",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "Value must be greater than or equal to 0"
+            }
+          },
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if ( this.st_copy !=undefined ) { this.st =  this.st + this.st_copy } else { this.st}"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE",
+          "answer": 0
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "निर्गत स्टॉक"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 15,
+          "fullWidth": false
+        }
+      },
+      "p": {
+        "title": "Purchased Stock",
+        "type": "number",
+        "description": "number",
+        "predicates": [
+          {
+            "condition": "var val = CustomFuncs.parseFormattedNumber(this.p);var flag = !(this.p != null && (isNaN(val) || val < 0 ));flag;",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "Value must be greater than or equal to 0"
+            }
+          },
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if ( this.p_copy !=undefined ) { this.p =  this.p + this.p_copy } else { this.p}"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "क्रय किया गया स्टॉक"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 13,
+          "fullWidth": false
+        }
+      },
+      "ret": {
+        "title": "Returned Stock",
+        "type": "number",
+        "description": "number",
+        "predicates": [
+          {
+            "condition": "var val = CustomFuncs.parseFormattedNumber(this.ret);var flag = !(this.ret != null && (isNaN(val) || val < 0 ));flag;",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "Value must be greater than or equal to 0"
+            }
+          },
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if ( this.ret_copy !=undefined ) { this.ret =  this.ret + this.ret_copy } else { this.ret}"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE",
+          "answer": 0
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "वापस किया गया स्टॉक"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 17,
+          "fullWidth": false
+        }
+      },
+      "di": {
+        "title": "Disposed Stock",
+        "type": "number",
+        "description": "number",
+        "predicates": [
+          {
+            "condition": "var val = CustomFuncs.parseFormattedNumber(this.di);var flag = !(this.di != null && (isNaN(val) || val < 0 ));flag;",
+            "action": "VALIDATE",
+            "actionConfig": {
+              "errorMessage": "Value must be greater than or equal to 0"
+            }
+          },
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if ( this.di_copy !=undefined ) { this.di =  this.di + this.di_copy } else { this.di}"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE",
+          "answer": 0
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "निस्तारित स्टॉक"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 19,
+          "fullWidth": false
+        }
+      },
+      "st_copy": {
+        "title": "Stock Issued Copy",
+        "type": "number",
+        "description": "number",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "viewModeVisibility": "INVISIBLE",
+          "viewModeVisibilityRules": [
+            {
+              "visibility": "VISIBLE",
+              "roles": [
+                "SUPERADMIN"
+              ],
+              "cdr": []
+            }
+          ],
+          "visibility": "INVISIBLE",
+          "answer": 0
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "निर्गत स्टॉक (प्रतिलिपि)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 16,
+          "fullWidth": false
+        }
+      },
+      "p_copy": {
+        "title": "Purchased Stock Copy",
+        "type": "number",
+        "description": "number",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "viewModeVisibility": "INVISIBLE",
+          "viewModeVisibilityRules": [
+            {
+              "visibility": "VISIBLE",
+              "roles": [
+                "SUPERADMIN"
+              ],
+              "cdr": []
+            }
+          ],
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "क्रय किया गया स्टॉक (प्रतिलिपि)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 14,
+          "fullWidth": false
+        }
+      },
+      "ret_copy": {
+        "title": "Returned Stock Copy",
+        "type": "number",
+        "description": "number",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "viewModeVisibility": "INVISIBLE",
+          "viewModeVisibilityRules": [
+            {
+              "visibility": "VISIBLE",
+              "roles": [
+                "SUPERADMIN"
+              ],
+              "cdr": []
+            }
+          ],
+          "visibility": "INVISIBLE",
+          "answer": 0
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "वापस किया गया स्टॉक (प्रतिलिपि)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 18,
+          "fullWidth": false
+        }
+      },
+      "di_copy": {
+        "title": "Disposed Stock Copy",
+        "type": "number",
+        "description": "number",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "viewModeVisibility": "INVISIBLE",
+          "viewModeVisibilityRules": [
+            {
+              "visibility": "VISIBLE",
+              "roles": [
+                "SUPERADMIN"
+              ],
+              "cdr": []
+            }
+          ],
+          "visibility": "INVISIBLE",
+          "answer": 0
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "निस्तारित स्टॉक (प्रतिलिपि)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 20,
+          "fullWidth": false
+        }
+      },
+      "cu": {
+        "title": "Available Stock",
+        "type": "number",
+        "description": "number",
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if ( this.p !=undefined && this.st !=undefined && this.di !=undefined && this.ret !=undefined) { this.cu =  (this.p - this.st - this.di) + this.ret } else if ( this.p !=undefined && this.st !=undefined ) { this.cu = this.p - this.st } else if ( this.p !=undefined && this.di !=undefined ) { this.cu = this.p - this.di } else if ( this.p !=undefined ) { this.cu = this.p }"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": true,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "उपलब्ध स्टॉक"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 21,
+          "fullWidth": false
+        }
+      },
+      "item": {
+        "title": "Item Type",
+        "type": "string",
+        "description": "string_list",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "उपभोज्य",
+              "स्थायी संपत्ति",
+              "वर्दी"
+            ],
+            "title": "वस्तु का प्रकार"
+          }
+        },
+        "enumListLocalisationMap": {
+          "Uniform": {
+            "Hindi": "वर्दी"
+          },
+          "Fixed Asset": {
+            "Hindi": "स्थायी संपत्ति"
+          },
+          "Consumable": {
+            "Hindi": "उपभोज्य"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 7,
+          "fullWidth": false
+        },
+        "enum": [
+          "Consumable",
+          "Fixed Asset",
+          "Uniform"
+        ]
+      },
+      "b": {
+        "title": "Brand/Make",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "ब्रांड/निर्माता"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 8,
+          "fullWidth": false
+        }
+      },
+      "m": {
+        "title": "Model",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "मॉडल"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 9,
+          "fullWidth": false
+        }
+      },
+      "sp": {
+        "title": "Specification",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "विनिर्देश"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 22,
+          "fullWidth": false
+        }
+      },
+      "a": {
+        "title": "Availability Status",
+        "type": "string",
+        "description": "string_list",
+        "predicates": [
+          {
+            "action": "CALC",
+            "actionConfig": {
+              "formula": "if ( this.cu !=undefined && this.cu < 0 ) { this.a =  'स्टॉक में नहीं' } else {this.a}"
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "उपलब्ध",
+              "स्टॉक में नहीं",
+              "निस्तारित",
+              "मरम्मत/रखरखाव में"
+            ],
+            "title": "उपलब्धता की स्थिति"
+          }
+        },
+        "enumListLocalisationMap": {
+          "Out of Stock": {
+            "Hindi": "स्टॉक में नहीं"
+          },
+          "Available": {
+            "Hindi": "उपलब्ध"
+          },
+          "Under Maintenance": {
+            "Hindi": "मरम्मत/रखरखाव में"
+          },
+          "Disposed": {
+            "Hindi": "निस्तारित"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 23,
+          "fullWidth": false
+        },
+        "enum": [
+          "उपलब्ध",
+          "स्टॉक में नहीं",
+          "निस्तारित",
+          "मरम्मत/रखरखाव में"
+        ]
+      },
+      "sto": {
+        "title": "Store Location",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "भंडार स्थान"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 10,
+          "fullWidth": false
+        }
+      },
+      "si": {
+        "title": "Size",
+        "type": "string",
+        "description": "string_list",
+        "predicates": [
+          {
+            "condition": "(this.c !== undefined && this.c !== null && (this.c.indexOf(\"वर्दी\") !== -1))",
+            "predicateObj": {
+              "id": "cd58a9fe-8555-235c-3769-87f52455d94e",
+              "type": "group",
+              "children1": {
+                "998a9b8a-4567-489a-bcde-f1a056a05bba": {
+                  "type": "rule",
+                  "properties": {
+                    "field": "this.c",
+                    "operator": "multiselect_any_in",
+                    "value": [
+                      [
+                        "वर्दी"
+                      ]
+                    ],
+                    "valueSrc": [
+                      "value"
+                    ],
+                    "valueError": [
+                      null
+                    ],
+                    "valueType": [
+                      "multiselect"
+                    ]
+                  }
+                }
+              }
+            },
+            "action": "APPLY_ACCESS_MATRIX",
+            "actionConfig": {
+              "accessMatrix": {
+                "mandatory": false,
+                "readOnly": false,
+                "visibility": "VISIBLE"
+              }
+            }
+          }
+        ],
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "INVISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "S (छोटा)",
+              "M (मध्यम)",
+              "L (बड़ा)",
+              "XL (अतिरिक्त बड़ा)",
+              "XXL (अत्यधिक बड़ा)"
+            ],
+            "title": "आकार"
+          }
+        },
+        "enumListLocalisationMap": {
+          "S": {
+            "Hindi": "S (छोटा)"
+          },
+          "M": {
+            "Hindi": "M (मध्यम)"
+          },
+          "L": {
+            "Hindi": "L (बड़ा)"
+          },
+          "XL": {
+            "Hindi": "XL (अतिरिक्त बड़ा)"
+          },
+          "XXL": {
+            "Hindi": "XXL (अत्यधिक बड़ा)"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 24,
+          "fullWidth": false
+        },
+        "enum": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "re": {
+        "title": "Remarks",
+        "type": "string",
+        "description": "textfield",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "टिप्पणी"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 26,
+          "fullWidth": false
+        }
+      },
+      "al": {
+        "title": "Allocation Status",
+        "type": "string",
+        "description": "string_list",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "enum": [
+              "आवंटित",
+              "आवंटित नहीं"
+            ],
+            "title": "आवंटन की स्थिति"
+          }
+        },
+        "enumListLocalisationMap": {
+          "Allocated": {
+            "Hindi": "आवंटित"
+          },
+          "Not Allocated": {
+            "Hindi": "आवंटित नहीं"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 25,
+          "fullWidth": false
+        },
+        "enum": [
+          "आवंटित",
+          "आवंटित नहीं"
+        ]
+      },
+      "un": {
+        "title": "Unit",
+        "type": "string",
+        "description": "string_list",
+        "masterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+        "masterName": "EMPLOYEES",
+        "columnName": "Unit Thana Name",
+        "columnKey": "u",
+        "masterType": "USER",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "इकाई"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 4,
+          "fullWidth": false
+        },
+        "enum": []
+      },
+      "ra": {
+        "title": "Rack/Almirah Number",
+        "type": "number",
+        "description": "number",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "रैक/अलमारी संख्या"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 11,
+          "fullWidth": false
+        }
+      },
+      "sh": {
+        "title": "Shelf / Compartment Number",
+        "type": "number",
+        "description": "number",
+        "accessMatrix": {
+          "mandatory": false,
+          "readOnly": false,
+          "visibility": "VISIBLE"
+        },
+        "localisationMap": {
+          "Hindi": {
+            "title": "शेल्फ / कम्पार्टमेंट संख्या"
+          }
+        },
+        "fieldPlacementConfig": {
+          "colSpan": 3,
+          "order": 12,
+          "fullWidth": false
+        }
+      }
+    },
+    "required": [],
+    "searchableKeys": [],
+    "order": [
+      "it",
+      "ite",
+      "s",
+      "c",
+      "un",
+      "d",
+      "u",
+      "item",
+      "b",
+      "m",
+      "sto",
+      "ra",
+      "sh",
+      "p",
+      "p_copy",
+      "st",
+      "st_copy",
+      "ret",
+      "ret_copy",
+      "di",
+      "di_copy",
+      "cu",
+      "sp",
+      "a",
+      "si",
+      "al",
+      "re"
+    ],
+    "enableViewModeWebLayout": true,
+    "enableWebLayout": true
+  },
+  "adminOnly": false,
+  "isPublic": false,
+  "task": false,
+  "master": true,
+  "linkableOnly": false,
+  "disableDelete": false,
+  "updatable": true,
+  "chatDisabled": false,
+  "createdOn": 1788159690393,
+  "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+  "createdByName": "Admin",
+  "createdByPhone": "+919910992650",
+  "updatedOn": 1797062554463,
+  "assignable": false,
+  "hidden": false,
+  "formIsParent": false,
+  "formIsChild": false,
+  "alarmIds": [],
+  "formSetting": {
+    "formAnswerTableConfiguration": {
+      "visibleColumnKeys": [
+        "_$createdOn",
+        "_$createdByName",
+        "_$currentAssignees",
+        "it",
+        "ite",
+        "s",
+        "c",
+        "d",
+        "u",
+        "st",
+        "p",
+        "ret",
+        "di",
+        "cu",
+        "item",
+        "b",
+        "m",
+        "sp",
+        "a",
+        "sto",
+        "si",
+        "re",
+        "al",
+        "un",
+        "ra",
+        "sh"
+      ]
+    },
+    "maxSelectedConditionalAssignees": 20,
+    "renderLayoutConfigOnWeb": true,
+    "convertJsonToFilterStringCondition": false,
+    "storeLocalisedValues": false,
+    "mobileFormRenderingMode": "EAGER",
+    "submissionLockInMinutes": 2
+  },
+  "localisationMap": {
+    "Hindi": {
+      "name": "जीपी आइटम और यूनिफॉर्म मास्टर"
+    }
+  },
+  "versionId": "637d0060-f602-11f1-b5e8-85e823adfc35",
+  "versionNumber": "38"
+}
