@@ -1,0 +1,921 @@
+[
+  {
+    "groupId": "2f6cac3b-164e-4421-b2ad-1a33a1e09c25",
+    "formId": "7830a66f-f010-45a4-8f26-a3dd406bcfa1",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "1. Create Duty Type",
+    "schema": {
+      "title": "1. Create Duty Type",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "gadna": {
+          "title": "Gadna",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "userProfileDriven": true,
+          "userProfileKey": "gadna",
+          "companyMasterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी का प्रकार",
+              "enum": [
+                "ए",
+                "बी",
+                "सी",
+                "डी",
+                "ईएम",
+                "महिला",
+                "डाक/निलंबन"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "A": {
+              "Hindi": "ए"
+            },
+            "B": {
+              "Hindi": "बी"
+            },
+            "C": {
+              "Hindi": "सी"
+            },
+            "D": {
+              "Hindi": "डी"
+            },
+            "EM": {
+              "Hindi": "ईएम"
+            },
+            "MAHILA": {
+              "Hindi": "महिला"
+            },
+            "DAK/SUSPENSION": {
+              "Hindi": "डाक/निलंबन"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 0,
+            "fullWidth": false
+          },
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "EM",
+            "MAHILA",
+            "DAK/SUSPENSION"
+          ]
+        },
+        "c": {
+          "title": "Duty Purpose",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी का प्रकार"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 2,
+            "fullWidth": false
+          }
+        },
+        "d": {
+          "title": "Duty Purpose Do's",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी प्रकार - क्या करें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 3,
+            "fullWidth": false
+          }
+        },
+        "du": {
+          "title": "Duty Purpose Dont's",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी प्रकार - क्या न करें"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 4,
+            "fullWidth": false
+          }
+        },
+        "dutyc": {
+          "title": "Duty Type",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी श्रेणी"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 4,
+            "order": 1,
+            "fullWidth": false
+          }
+        },
+        "do": {
+          "title": "Does it require Duty point ?",
+          "type": "string",
+          "description": "string_list",
+          "layout": "radio",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "क्या ड्यूटी प्वाइंट आवश्यक है?",
+              "enum": [
+                "हाँ",
+                "नहीं"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "No": {
+              "Hindi": "नहीं"
+            },
+            "Yes": {
+              "Hindi": "हाँ"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 5,
+            "fullWidth": false
+          },
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        },
+        "do1": {
+          "title": "Does this duty type require the person to be fit for duty only?",
+          "type": "string",
+          "description": "string_list",
+          "layout": "radio",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "क्या इस ड्यूटी के प्रकार के लिए व्यक्ति का फिट होना आवश्यक है?",
+              "enum": [
+                "हाँ",
+                "नहीं"
+              ]
+            }
+          },
+          "enumListLocalisationMap": {
+            "No": {
+              "Hindi": "नहीं"
+            },
+            "Yes": {
+              "Hindi": "हाँ"
+            }
+          },
+          "fieldPlacementConfig": {
+            "colSpan": 6,
+            "order": 6,
+            "fullWidth": false
+          },
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        },
+        "dut": {
+          "title": "Duty Type + Gadna",
+          "type": "string",
+          "description": "textfield",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "(this.gadna && this.dutyc) ? (this.gadna + '_' + this.dutyc + '_' + (this.c || 'NA')) : ''"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE",
+            "userProfileDriven": false
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी प्रकार + गदना"
+            }
+          }
+        }
+      },
+      "required": [
+        "gadna",
+        "dutyc",
+        "do"
+      ],
+      "searchableKeys": [],
+      "order": [
+        "dut",
+        "gadna",
+        "dutyc",
+        "c",
+        "d",
+        "du",
+        "do",
+        "do1"
+      ],
+      "populateMasterDataInServer": true,
+      "enableViewModeWebLayout": true,
+      "enableWebLayout": true
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": true,
+    "linkableOnly": false,
+    "disableDelete": false,
+    "updatable": true,
+    "chatDisabled": false,
+    "createdOn": 1788769632226,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1798021957164,
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "primaryKeyConstraints": [
+      {
+        "key": "dut",
+        "conflictResolutionStrategy": "FAIL",
+        "source": "SINGLE",
+        "scopeType": "FORM",
+        "ids": [
+          "7830a66f-f010-45a4-8f26-a3dd406bcfa1"
+        ]
+      },
+      {
+        "key": "dut",
+        "conflictResolutionStrategy": "FAIL",
+        "source": "BULK",
+        "scopeType": "FORM",
+        "ids": [
+          "7830a66f-f010-45a4-8f26-a3dd406bcfa1"
+        ]
+      }
+    ],
+    "formSetting": {
+      "useAsPrefilledData": false,
+      "showUnansweredFields": false,
+      "hideDeleteWarningMessage": false,
+      "autoPopulateDependentKeys": false,
+      "useDependentKeysForPredicates": false,
+      "bypassDisableDelete": false,
+      "profileDrivenFieldPresent": false,
+      "ignoreCreatePrimaryKeyConstraint": false,
+      "ignoreUpdatePrimaryKeyConstraint": false,
+      "disableNotificationForAnswerSubmission": false,
+      "sectionArrayPresent": true,
+      "addSMSInComment": false,
+      "sendMasterUpdateNotification": false,
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": true,
+      "convertJsonToFilterStringCondition": false,
+      "storeLocalisedValues": false,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "ड्यूटी प्रकार का निर्माण"
+      }
+    },
+    "versionId": "2c0f4120-febc-11f1-8fd1-d50d3b4e331e",
+    "versionNumber": "20"
+  },
+  {
+    "groupId": "2f6cac3b-164e-4421-b2ad-1a33a1e09c25",
+    "formId": "e7c9bbbd-4f73-488c-a1df-43b8fff69780",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "2. Create Duty Point",
+    "schema": {
+      "title": "2. Create Duty Point",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "dut": {
+          "title": "Duty Point Name",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी पॉइंट का नाम"
+            }
+          }
+        },
+        "dutyadd": {
+          "title": "Duty Address",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी पॉइंट का पता"
+            }
+          },
+          "geocodeDataMapping": {
+            "dlat": "lat",
+            "dlng": "lng"
+          }
+        },
+        "duty": {
+          "title": "Duty Point Location",
+          "type": "object",
+          "description": "geofence",
+          "dependentKeys": [
+            "duty"
+          ],
+          "formulaKeys": [
+            "dlat",
+            "dlng",
+            "r",
+            "duty"
+          ],
+          "predicates": [
+            {
+              "action": "CUSTOM_FUNCTION",
+              "actionConfig": {
+                "customFunctionPredicateConfig": {
+                  "addressGeocodingConfig": {
+                    "geocodeQueryResolverType": "GOOGLE_MAPS",
+                    "addressQueryFieldKey": "dutyadd",
+                    "fieldKeyToGeocodeProperty": {
+                      "duty": "GEOFENCE"
+                    },
+                    "geoFenceTemplate": {
+                      "radius": 200.0,
+                      "toleranceInMeters": 100
+                    },
+                    "geoFenceRadiusFieldKey": "r"
+                  }
+                }
+              }
+            },
+            {
+              "condition": "this.dlat != null && this.dlng != null",
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "(function(){var r=Number(this.r)>0?Number(this.r):200;var c=this.duty;if(c&&c.centerOfFence&&c.centerOfFence.lat===this.dlat&&c.centerOfFence.lng===this.dlng&&c.radius===r){return c;}var p={lat:this.dlat,lng:this.dlng};return {type:'circle',radius:r,toleranceInMeters:100,fencePoints:[p],centerOfFence:p};}).call(this)"
+              },
+              "skipPredicateExecutionOnServer": true
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी पॉइंट का स्थान"
+            }
+          }
+        },
+        "gadna": {
+          "title": "Gadna",
+          "type": "string",
+          "description": "string_list",
+          "dependentKeys": [
+            "dutyc"
+          ],
+          "masterId": "7830a66f-f010-45a4-8f26-a3dd406bcfa1",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "do",
+                    "comparator": {
+                      "name": "EQUALS"
+                    },
+                    "customValue": true,
+                    "value": "Yes"
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function get_cleaners(b){return (do == 'Yes');}get_cleaners(this.do);",
+          "filterOnConditionPojo": true,
+          "masterName": "1. Create Duty Type",
+          "columnName": "Gadna",
+          "columnKey": "gadna",
+          "masterType": "FORM",
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "userProfileDriven": true,
+          "userProfileKey": "gadna",
+          "companyMasterId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी का प्रकार"
+            }
+          },
+          "enum": []
+        },
+        "dutyc": {
+          "title": "Duty Type",
+          "type": "string",
+          "description": "string_list",
+          "dependentKeys": [
+            "c"
+          ],
+          "formulaKeys": [
+            "gadna"
+          ],
+          "masterId": "7830a66f-f010-45a4-8f26-a3dd406bcfa1",
+          "filterStringCondition": {
+            "operator": {
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "do",
+                    "comparator": {
+                      "name": "EQUALS"
+                    },
+                    "customValue": true,
+                    "value": "Yes"
+                  }
+                ]
+              }
+            ]
+          },
+          "filterStringExpression": "function get_cleaners(b){return (do == 'Yes');}get_cleaners(this.do);",
+          "filterOnConditionPojo": true,
+          "masterName": "1. Create Duty Type",
+          "columnName": "Duty Category",
+          "columnKey": "dutyc",
+          "masterType": "FORM",
+          "predicates": [
+            {
+              "action": "OPTION_FILTER",
+              "actionConfig": {
+                "field": "gadna"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी श्रेणी"
+            }
+          },
+          "enum": []
+        },
+        "c": {
+          "title": "Duty Purpose",
+          "type": "string",
+          "description": "string_list",
+          "dependentKeys": [
+            "d",
+            "du"
+          ],
+          "formulaKeys": [
+            "dutyc"
+          ],
+          "masterId": "7830a66f-f010-45a4-8f26-a3dd406bcfa1",
+          "masterName": "1. Create Duty Type",
+          "columnName": "Duty Purpose",
+          "columnKey": "c",
+          "masterType": "FORM",
+          "predicates": [
+            {
+              "action": "OPTION_FILTER",
+              "actionConfig": {
+                "field": "dutyc"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी का उद्देश्य"
+            }
+          },
+          "enum": []
+        },
+        "d": {
+          "title": "Duty Purpose Do's",
+          "type": "string",
+          "description": "string_list",
+          "formulaKeys": [
+            "c"
+          ],
+          "masterId": "7830a66f-f010-45a4-8f26-a3dd406bcfa1",
+          "masterName": "1. Create Duty Type",
+          "columnName": "Duty Purpose Do's",
+          "columnKey": "d",
+          "masterType": "FORM",
+          "predicates": [
+            {
+              "action": "OPTION_FILTER",
+              "actionConfig": {
+                "field": "c"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी के लिए क्या करें"
+            }
+          },
+          "enum": []
+        },
+        "du": {
+          "title": "Duty Purpose Dont's",
+          "type": "string",
+          "description": "string_list",
+          "formulaKeys": [
+            "c"
+          ],
+          "masterId": "7830a66f-f010-45a4-8f26-a3dd406bcfa1",
+          "masterName": "1. Create Duty Type",
+          "columnName": "Duty Purpose Dont's",
+          "columnKey": "du",
+          "masterType": "FORM",
+          "predicates": [
+            {
+              "action": "OPTION_FILTER",
+              "actionConfig": {
+                "field": "c"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी के लिए क्या न करें"
+            }
+          },
+          "enum": []
+        },
+        "dutyi": {
+          "title": "Duty ID",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "dateformat",
+                "prefix": "Duty-",
+                "suffix": "-",
+                "format": "yyyy-MM-dd",
+                "length": 0
+              },
+              {
+                "type": "sequence",
+                "format": "###",
+                "key": "1792162830372",
+                "reset": "never",
+                "length": 3
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "INVISIBLE"
+          },
+          "autoGenerate": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी आईडी"
+            }
+          }
+        },
+        "p": {
+          "title": "Police Line Location",
+          "type": "object",
+          "description": "location",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE",
+            "answer": {
+              "address": "Reserve Police Lines, New Hyderabad, Lucknow, Uttar Pradesh 226007, India",
+              "addressDetail": {
+                "locality": "New Hyderabad",
+                "streetName": "N/A",
+                "city": "Lucknow",
+                "postalCode": "226007",
+                "state": "Uttar Pradesh",
+                "country": "India"
+              },
+              "lonlat": [
+                80.947716,
+                26.8707959
+              ]
+            }
+          },
+          "pickManually": true,
+          "localisationMap": {
+            "Hindi": {
+              "title": "पुलिस लाइन का स्थान"
+            }
+          }
+        },
+        "di": {
+          "title": "Distance From Police Line in (KM)",
+          "type": "number",
+          "description": "number",
+          "dependentKeys": [
+            "di_string"
+          ],
+          "predicates": [
+            {
+              "action": "CUSTOM_FUNCTION",
+              "actionConfig": {
+                "customFunctionPredicateConfig": {
+                  "locationRouteConfig": {
+                    "locationRouteQueryResolverType": "GOOGLE_ROUTE",
+                    "originLocationFieldKey": "p",
+                    "destinationLocationFieldKey": "duty",
+                    "travelMode": "DRIVE",
+                    "fieldKeyToRouteProperty": {
+                      "di": "DISTANCE_KM"
+                    }
+                  }
+                }
+              },
+              "skipPredicateExecutionOnClient": true
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पुलिस लाइन से दूरी"
+            }
+          }
+        },
+        "di_string": {
+          "title": "Distance From Police Line (string)",
+          "type": "string",
+          "description": "textfield",
+          "formulaKeys": [
+            "di"
+          ],
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if(this.di != undefined) {this.di.toString()}",
+                "optionFilterForMultipleKeys": false
+              },
+              "skipPredicateExecutionOnClient": true
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "पुलिस लाइन से दूरी (टेक्स्ट)"
+            }
+          }
+        },
+        "r": {
+          "title": "Radius",
+          "type": "number",
+          "description": "number",
+          "hint": "Minimum radius should be 100 Metre",
+          "dependentKeys": [
+            "duty"
+          ],
+          "accessMatrix": {
+            "mandatory": true,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "त्रिज्या",
+              "hint": "न्यूनतम त्रिज्या 100 मीटर होनी चाहिए"
+            }
+          },
+          "inlineHint": true
+        },
+        "dlat": {
+          "title": "Duty Point Latitude",
+          "type": "number",
+          "description": "number",
+          "dependentKeys": [
+            "duty"
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी पॉइंट अक्षांश"
+            }
+          }
+        },
+        "dlng": {
+          "title": "Duty Point Longitude",
+          "type": "number",
+          "description": "number",
+          "dependentKeys": [
+            "duty"
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "viewModeVisibility": "INVISIBLE",
+            "visibility": "INVISIBLE"
+          },
+          "localisationMap": {
+            "Hindi": {
+              "title": "ड्यूटी पॉइंट देशांतर"
+            }
+          }
+        }
+      },
+      "required": [
+        "gadna",
+        "dutyc",
+        "c",
+        "d",
+        "du",
+        "dutyadd",
+        "r"
+      ],
+      "searchableKeys": [],
+      "order": [
+        "dutyi",
+        "gadna",
+        "dutyc",
+        "c",
+        "d",
+        "du",
+        "dut",
+        "dutyadd",
+        "p",
+        "duty",
+        "r",
+        "di",
+        "di_string",
+        "dlat",
+        "dlng"
+      ],
+      "populateMasterDataInServer": true,
+      "enableViewModeWebLayout": false,
+      "enableWebLayout": false
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": true,
+    "linkableOnly": false,
+    "disableDelete": false,
+    "updatable": true,
+    "chatDisabled": false,
+    "createdOn": 1788769720667,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919910992650",
+    "updatedOn": 1796812287497,
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "useAsPrefilledData": false,
+      "showUnansweredFields": false,
+      "hideDeleteWarningMessage": false,
+      "autoPopulateDependentKeys": true,
+      "useDependentKeysForPredicates": true,
+      "bypassDisableDelete": false,
+      "profileDrivenFieldPresent": false,
+      "ignoreCreatePrimaryKeyConstraint": false,
+      "ignoreUpdatePrimaryKeyConstraint": false,
+      "disableNotificationForAnswerSubmission": false,
+      "sectionArrayPresent": true,
+      "addSMSInComment": false,
+      "sendMasterUpdateNotification": false,
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": true,
+      "storeLocalisedValues": false,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "localisationMap": {
+      "Hindi": {
+        "name": "ड्यूटी प्रकार का निर्माण"
+      }
+    },
+    "versionId": "b0c01bd0-f3bb-11f1-83d8-91981a3e4f6b",
+    "versionNumber": "42"
+  }
+]
