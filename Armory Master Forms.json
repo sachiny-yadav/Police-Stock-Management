@@ -1,0 +1,473 @@
+[
+  {
+    "groupId": "518fb9f6-c932-4357-bec4-85554198aef2",
+    "formId": "a994f596-8d3b-4ad1-8b6b-8bced126cb98",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "Weapon Master",
+    "schema": {
+      "title": "Weapon Master",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "a": {
+          "title": "Arsonal Number",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "w": {
+          "title": "Weapon Name",
+          "type": "string",
+          "description": "textfield",
+          "filterStringCondition": {
+            "operator": {
+              "key": "AND",
+              "name": "AND"
+            },
+            "groups": [
+              {
+                "operator": {
+                  "key": "and",
+                  "name": "AND"
+                },
+                "expressions": [
+                  {
+                    "field": "c",
+                    "comparator": {
+                      "key": "==",
+                      "name": "EQUALS"
+                    },
+                    "customValue": true,
+                    "value": "Weapon",
+                    "searchQueryConfiguration": {
+                      "fieldType": "string",
+                      "from": 0.0,
+                      "to": 0.0
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "filterOnConditionPojo": false,
+          "columnName": "Item Name",
+          "columnKey": "i",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "we": {
+          "title": "Weapon Type",
+          "type": "string",
+          "description": "textfield",
+          "columnName": "Item Type",
+          "columnKey": "it",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          }
+        },
+        "i": {
+          "title": "Issed Person",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "is": {
+          "title": "Issued Date time",
+          "type": "number",
+          "description": "timestamp",
+          "format": "dd-MM-yyyy h:mm:ss a",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "s": {
+          "title": "Status of item",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {},
+          "enumListLocalisationMap": {
+            "Under Case": {},
+            "Lost": {},
+            "Available": {},
+            "Condemned": {},
+            "Issued": {}
+          },
+          "enum": [
+            "Issued",
+            "Available",
+            "Under Case",
+            "Lost",
+            "Condemned"
+          ]
+        },
+        "r": {
+          "title": "Remarks",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "l": {
+          "title": "Last Inspected Date time",
+          "type": "number",
+          "description": "timestamp",
+          "format": "dd-MM-yyyy h:mm:ss a",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "n": {
+          "title": "Next Inspection datetime",
+          "type": "number",
+          "description": "timestamp",
+          "format": "dd-MM-yyyy h:mm:ss a",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "av": {
+          "title": "Available on Stock",
+          "type": "number",
+          "description": "number",
+          "columnName": "Available quantity",
+          "columnKey": "a",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          }
+        },
+        "su": {
+          "title": "Submission Count",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "pn": {
+          "title": "PNO",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        }
+      },
+      "required": [],
+      "searchableKeys": [
+        "i"
+      ],
+      "masterId": "b26ab9b9-ed12-4edd-b238-4318580bfd71",
+      "masterName": "Armory Inventory Stock",
+      "masterType": "FORM",
+      "order": [
+        "a",
+        "w",
+        "we",
+        "av",
+        "su",
+        "i",
+        "pn",
+        "is",
+        "s",
+        "r",
+        "l",
+        "n"
+      ],
+      "enableViewModeWebLayout": false,
+      "enableWebLayout": false
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": true,
+    "linkableOnly": false,
+    "disableDelete": false,
+    "updatable": true,
+    "chatDisabled": false,
+    "createdOn": 1798039852865,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919667775356",
+    "updatedOn": 1798202067510,
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": false,
+      "storeLocalisedValues": false,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "versionId": "8630e0b0-005f-11f2-9ef2-6f56eaeb8354",
+    "versionNumber": "7"
+  },
+  {
+    "groupId": "518fb9f6-c932-4357-bec4-85554198aef2",
+    "formId": "b26ab9b9-ed12-4edd-b238-4318580bfd71",
+    "companyId": "8ee685fe-aa82-4830-bb4f-d0b8a1fe2f4d",
+    "name": "Armory Inventory Stock",
+    "schema": {
+      "title": "Armory Inventory Stock",
+      "type": "object",
+      "description": "form",
+      "properties": {
+        "u": {
+          "title": "Stock Unique key",
+          "type": "string",
+          "description": "textfield",
+          "autoGenerateConfig": {
+            "name": null,
+            "generateBeforePredicate": true,
+            "components": [
+              {
+                "type": "sequence",
+                "prefix": "ARM",
+                "format": "#######",
+                "key": "1798038516458",
+                "reset": "never",
+                "length": 7
+              }
+            ]
+          },
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "autoGenerate": true
+        },
+        "c": {
+          "title": "Category",
+          "type": "string",
+          "description": "string_list",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          },
+          "localisationMap": {},
+          "enumListLocalisationMap": {
+            "Ammunation & Accesseries": {},
+            "Others": {},
+            "Weapon": {}
+          },
+          "enum": [
+            "Weapon",
+            "Ammunation & Accesseries",
+            "Others"
+          ]
+        },
+        "i": {
+          "title": "Item Name",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "it": {
+          "title": "Item Type",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "s": {
+          "title": "Sanctioned Quantity",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "is": {
+          "title": "Issue Quantity",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "r": {
+          "title": "Return Used Quantity(Khokha)",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "re": {
+          "title": "Return Unused Quantity",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "m": {
+          "title": "Missing/incase Quantity",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "co": {
+          "title": "Condemned Qunatity",
+          "type": "number",
+          "description": "number",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        },
+        "a": {
+          "title": "Available quantity",
+          "type": "number",
+          "description": "number",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if (this.s != undefined && this.is != undefined && this.re != undefined && this.m != undefined && this.co != undefined && this.r != undefined) { this.a = this.s - this.is + this.re - this.m - this.co - this.r; } else if (this.s != undefined && this.is != undefined && this.re != undefined) { this.a = this.s - this.is + this.re; } else if (this.s != undefined && this.is != undefined) { this.a = this.s - this.is; } else if (this.s != undefined) { this.a = this.s; } else {this.a = 0}"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          }
+        },
+        "t": {
+          "title": "Total Quantity",
+          "type": "number",
+          "description": "number",
+          "predicates": [
+            {
+              "action": "CALC",
+              "actionConfig": {
+                "formula": "if (this.s != undefined && this.is != undefined && this.re != undefined && this.m != undefined && this.co != undefined && this.r != undefined) { this.t = this.s - this.is + this.re + this.m + this.co + this.r; } else if (this.s != undefined && this.is != undefined && this.re != undefined) { this.t = this.s - this.is + this.re; } else if (this.s != undefined && this.is != undefined) { this.t = this.s - this.is; } else if (this.s != undefined) { this.t = this.s; } else {this.t = 0}"
+              }
+            }
+          ],
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": true,
+            "visibility": "VISIBLE"
+          }
+        },
+        "st": {
+          "title": "Storage Location",
+          "type": "string",
+          "description": "textfield",
+          "accessMatrix": {
+            "mandatory": false,
+            "readOnly": false,
+            "visibility": "VISIBLE"
+          }
+        }
+      },
+      "required": [],
+      "searchableKeys": [],
+      "order": [
+        "u",
+        "c",
+        "i",
+        "it",
+        "st",
+        "s",
+        "is",
+        "r",
+        "re",
+        "m",
+        "co",
+        "a",
+        "t"
+      ],
+      "enableViewModeWebLayout": false,
+      "enableWebLayout": false
+    },
+    "adminOnly": false,
+    "isPublic": false,
+    "task": false,
+    "master": true,
+    "linkableOnly": false,
+    "disableDelete": false,
+    "updatable": true,
+    "chatDisabled": false,
+    "createdOn": 1798039028229,
+    "createdBy": "d9098729-5658-4ec6-a4bc-f61d0c846832",
+    "createdByName": "Admin",
+    "createdByPhone": "+919667775356",
+    "updatedOn": 1798112239993,
+    "assignable": false,
+    "hidden": false,
+    "formIsParent": false,
+    "formIsChild": false,
+    "alarmIds": [],
+    "formSetting": {
+      "maxSelectedConditionalAssignees": 20,
+      "renderLayoutConfigOnWeb": false,
+      "convertJsonToFilterStringCondition": false,
+      "storeLocalisedValues": false,
+      "mobileFormRenderingMode": "EAGER",
+      "submissionLockInMinutes": 2
+    },
+    "versionId": "60d162d0-ff8e-11f1-9d1c-914312d45e13",
+    "versionNumber": "8"
+  }
+]
